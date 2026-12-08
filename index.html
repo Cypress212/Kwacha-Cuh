@@ -1495,7 +1495,7 @@
         // Service Worker Registration
         if ('serviceWorker' in navigator) {
             try {
-                navigator.serviceWorker.register('./sw.js?ver=49.0.0')
+                navigator.serviceWorker.register('./sw.js?ver=50.0.0')
                     .then((reg) => { reg.update(); })
                     .catch(() => {});
             } catch (e) {}
