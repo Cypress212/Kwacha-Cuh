@@ -317,7 +317,7 @@
     <!-- Branded Splash Screen -->
     <div id="appSplash" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 transition-opacity duration-300" style="background: var(--bg);">
         <div class="flex flex-col items-center gap-4 text-center">
-            <img src="./icon-192.png?v=51" alt="Kwacha Cuban" class="w-20 h-20 object-contain drop-shadow-md">
+            <img src="./icon-192.png?v=53" alt="Kwacha Cuban" class="w-20 h-20 object-contain drop-shadow-md">
             <div>
                 <div class="text-xl font-extrabold tracking-tight" style="color: var(--text-main);">Kwacha <span style="color: var(--accent);">Cuban</span></div>
                 <div class="text-xs font-medium mt-1" style="color: var(--text-dim);">Personal Budget &amp; Wallet Tracker</div>
@@ -1553,7 +1553,7 @@
         // Service Worker Registration
         if ('serviceWorker' in navigator) {
             try {
-                navigator.serviceWorker.register('./sw.js?ver=52.0.0')
+                navigator.serviceWorker.register('./sw.js?ver=53.0.0')
                     .then((reg) => { reg.update(); })
                     .catch(() => {});
             } catch (e) {}
