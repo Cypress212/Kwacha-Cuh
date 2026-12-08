@@ -1,4 +1,4 @@
-const CACHE_NAME = 'commander-cache-v48';
+const CACHE_NAME = 'commander-cache-v49';
 const CORE_ASSETS = [
   './',
   './index.html',
