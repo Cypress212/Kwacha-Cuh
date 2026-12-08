@@ -1,12 +1,21 @@
 {
+  "id": "./",
   "name": "Kwacha Cuban",
   "short_name": "Kwacha Cuban",
+  "description": "Personal Malawian Kwacha (MK) budget, wallet, and expense tracker.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#faf7f2",
   "theme_color": "#b45309",
   "prefer_related_applications": false,
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "./manifest.json"
+    }
+  ],
   "icons": [
     {
       "src": "./icon-192.png",
