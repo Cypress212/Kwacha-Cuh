@@ -548,8 +548,10 @@
                                     <input type="number" id="foreignAmt" class="field-input col-span-2 tabular-nums" placeholder="Foreign amount (optional)" inputmode="decimal" oninput="convertCurrency()">
                                 </div>
 
-                                <div>
-                                    <input type="number" id="amt" min="0" step="100" class="field-input tabular-nums font-semibold" placeholder="Amount in MK" inputmode="decimal" oninput="syncSplitFromTotal()">
+                                <div class="flex items-center gap-1.5">
+                                    <input type="number" id="amt" min="0" step="100" class="field-input flex-1 min-w-0 tabular-nums font-semibold" placeholder="Amount in MK" inputmode="decimal" oninput="syncSplitFromTotal()">
+                                    <button type="button" onclick="stepMKInput('amt', -100)" class="btn-ghost shrink-0 px-2.5 py-3 text-xs font-bold tabular-nums" aria-label="Decrease amount by 100">-100</button>
+                                    <button type="button" onclick="stepMKInput('amt', 100)" class="btn-ghost shrink-0 px-2.5 py-3 text-xs font-bold tabular-nums" aria-label="Increase amount by 100">+100</button>
                                 </div>
 
                                 <div>
@@ -749,7 +751,11 @@
             <section id="budgetSection" class="space-y-4">
                 <div>
                     <label for="monthlyGoal" class="block text-[11px] font-semibold mb-1" style="color: var(--text-dim);">Available Budget (MK)</label>
-                    <input type="number" id="monthlyGoal" min="0" step="100" class="field-input tabular-nums font-bold text-lg" value="200000" oninput="handleGoalChange()">
+                    <div class="flex items-center gap-1.5">
+                        <input type="number" id="monthlyGoal" min="0" step="100" class="field-input flex-1 min-w-0 tabular-nums font-bold text-lg" value="200000" oninput="handleGoalChange()">
+                        <button type="button" onclick="stepMKInput('monthlyGoal', -100)" class="btn-ghost shrink-0 px-2.5 py-3 text-xs font-bold tabular-nums" aria-label="Decrease budget by 100">-100</button>
+                        <button type="button" onclick="stepMKInput('monthlyGoal', 100)" class="btn-ghost shrink-0 px-2.5 py-3 text-xs font-bold tabular-nums" aria-label="Increase budget by 100">+100</button>
+                    </div>
                     <div class="flex flex-wrap gap-1.5 mt-2">
                         <button onclick="setQuickGoal(10000)" class="pill-btn">10k</button>
                         <button onclick="setQuickGoal(50000)" class="pill-btn">50k</button>
@@ -1333,7 +1339,7 @@
         // Service Worker Registration
         if ('serviceWorker' in navigator) {
             try {
-                navigator.serviceWorker.register('./sw.js?ver=35.0.0')
+                navigator.serviceWorker.register('./sw.js?ver=36.0.0')
                     .then((reg) => { reg.update(); })
                     .catch(() => {});
             } catch (e) {}
@@ -1531,6 +1537,26 @@
                 localAmtInput.value = '';
             }
         }
+
+        function stepMKInput(id, delta) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const current = parseFloat(el.value) || 0;
+            const next = Math.max(0, Math.round(current + delta));
+            el.value = next;
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('input[type="number"][step="100"]').forEach((input) => {
+                input.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        stepMKInput(input.id, e.key === 'ArrowUp' ? 100 : -100);
+                    }
+                });
+            });
+        });
 
         function handleGoalChange() {
             const val = document.getElementById('monthlyGoal').value;
