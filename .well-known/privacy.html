@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0891b2">
+    <title>Privacy Policy — Kwacha Cuban</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        :root {
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --subtle: #f8fafc;
+            --border: #e2e8f0;
+            --accent: #0891b2;
+            --text: #0f172a;
+            --dim: #64748b;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #090e1a;
+                --card: #111827;
+                --subtle: #1a2336;
+                --border: rgba(255, 255, 255, 0.1);
+                --accent: #22d3ee;
+                --text: #f8fafc;
+                --dim: #94a3b8;
+            }
+        }
+        body {
+            margin: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 24px 16px 48px;
+        }
+        .wrap {
+            max-width: 720px;
+            margin: 0 auto;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px 24px;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .brand img {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+        }
+        h1 {
+            margin: 0;
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+        .sub {
+            margin: 2px 0 0;
+            font-size: 0.8rem;
+            color: var(--dim);
+        }
+        .back-link {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 10px;
+            background: var(--subtle);
+            border: 1px solid var(--border);
+            color: var(--accent);
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        h2 {
+            margin: 22px 0 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+        p, li {
+            margin: 0 0 10px;
+            font-size: 0.9rem;
+            color: var(--dim);
+        }
+        ul {
+            margin: 0 0 12px;
+            padding-left: 20px;
+        }
+        .contact-box {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 14px;
+            background: var(--subtle);
+            border: 1px solid var(--border);
+        }
+        .contact-box a {
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .contact-box a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <main class="wrap">
+        <div class="header">
+            <div class="brand">
+                <img src="./icon-192.png" alt="Kwacha Cuban">
+                <div>
+                    <h1>Privacy Policy</h1>
+                    <p class="sub">Kwacha Cuban &bull; Personal Budget &amp; Wallet Tracker</p>
+                </div>
+            </div>
+            <a class="back-link" href="./index.html">&larr; Open App</a>
+        </div>
+
+        <p><strong>Effective Date:</strong> December 8, 2026</p>
+        <p>Kwacha Cuban is a personal Malawian Kwacha (MK) budget, wallet, and expense tracker designed to work privately on your device.</p>
+
+        <h2>1. Local-Only Data Storage</h2>
+        <p>All financial records you enter—including budgets, target dates, wallet balances, expenses, transfers, recurring bills, category caps, exchange rates, and your optional 4-digit PIN—are stored strictly on your device using your browser's local storage (<code>localStorage</code>).</p>
+        <ul>
+            <li>We do not operate a backend server or cloud database.</li>
+            <li>Your financial entries are never uploaded, transmitted, or synced to any external server.</li>
+        </ul>
+
+        <h2>2. No Tracking, Analytics, or Ads</h2>
+        <p>Kwacha Cuban does not collect personal information, usage analytics, device identifiers, location data, or crash telemetry. The app contains no advertisements and does not share or sell any data to third parties.</p>
+
+        <h2>3. Backups &amp; Data Deletion</h2>
+        <p>You can export your transaction history anytime as a CSV or JSON backup directly from the Data &amp; Backups section. Because data is stored locally on your device, clearing your browser or app storage permanently deletes your records unless you have saved a JSON backup.</p>
+
+        <h2>4. Third-Party Assets</h2>
+        <p>When loaded online, the app fetches styling and chart libraries (Tailwind CSS, Chart.js, and Google Fonts) from public CDNs and caches them locally for offline use. These requests do not include any of your financial data.</p>
+
+        <h2>5. Disclaimer</h2>
+        <p>Daily budget allowances and foreign currency conversions (USD, ZAR, EUR, GBP to MK) are estimates for personal planning only and do not constitute financial advice.</p>
+
+        <div class="contact-box">
+            <h2 style="margin-top: 0;">6. Developer &amp; Support Contact</h2>
+            <p style="margin-bottom: 6px;">If you have questions about this Privacy Policy or the app, contact:</p>
+            <p style="margin-bottom: 4px;">Email: <a href="mailto:Josephkampenya212@gmail.com">Josephkampenya212@gmail.com</a></p>
+            <p style="margin-bottom: 0;">Phone / WhatsApp: <a href="tel:+265994026866">+265 994 026 866</a></p>
+        </div>
+    </main>
+</body>
+</html>
