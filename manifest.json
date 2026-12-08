@@ -1,8 +1,9 @@
 {
-  "name": "Wealth Commander MK Pro",
-  "short_name": "Commander",
+  "name": "Kwacha Cuban",
+  "short_name": "Kwacha Cuban",
   "start_url": "./index.html",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#faf7f2",
   "theme_color": "#b45309",
   "prefer_related_applications": false,
