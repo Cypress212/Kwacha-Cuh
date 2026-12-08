@@ -1,4 +1,4 @@
-const CACHE_NAME = 'commander-cache-v42';
+const CACHE_NAME = 'commander-cache-v43';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -15,7 +15,16 @@ const CDN_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
-      await cache.addAll(CORE_ASSETS);
+      await Promise.allSettled(
+        CORE_ASSETS.map(async (url) => {
+          try {
+            const res = await fetch(url);
+            if (res && res.ok) {
+              await cache.put(url, res);
+            }
+          } catch (err) { /* ignore missing core asset so SW still installs */ }
+        })
+      );
       await Promise.allSettled(
         CDN_ASSETS.map(async (url) => {
           try {
