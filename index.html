@@ -466,9 +466,10 @@
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-3">
                                 <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Wallets</h2>
-                                <div class="flex items-center gap-2 shrink-0">
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button onclick="openTransferModal()" class="pill-btn text-[11px] px-2.5 py-1" style="border-color: var(--border); color: var(--text-main);">Transfer</button>
                                     <button onclick="openTopUpModal()" class="pill-btn text-[11px] px-2.5 py-1" style="border-color: var(--accent); color: var(--accent);">+ Top Up</button>
-                                    <button onclick="openWalletsModal()" class="text-xs font-semibold hover:underline" style="color: var(--text-dim);">Set Balances</button>
+                                    <button onclick="openWalletsModal()" class="text-xs font-semibold hover:underline ml-0.5" style="color: var(--text-dim);">Set</button>
                                 </div>
                             </div>
                             <div id="walletsGrid" class="grid grid-cols-3 gap-2"></div>
@@ -1181,6 +1182,57 @@
         </div>
     </div>
 
+    <!-- Wallet-to-Wallet Transfer Modal -->
+    <div id="transferModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="glass-card w-full max-w-md max-h-[90vh] overflow-y-auto custom-scroll p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-bold">Wallet Transfer</h3>
+                    <p class="text-[11px]" style="color: var(--text-dim);">Move funds between wallets. Only the fee counts as spending.</p>
+                </div>
+                <button onclick="closeTransferModal()" class="text-sm font-bold px-2 py-1" style="color: var(--text-dim);">✕</button>
+            </div>
+            <div class="space-y-3">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="transferFrom" class="block text-xs font-semibold mb-1" style="color: var(--text-dim);">From Wallet</label>
+                        <select id="transferFrom" class="field-input">
+                            <option value="Mobile Money">Mobile Money</option>
+                            <option value="Bank">Bank</option>
+                            <option value="Cash">Cash</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="transferTo" class="block text-xs font-semibold mb-1" style="color: var(--text-dim);">To Wallet</label>
+                        <select id="transferTo" class="field-input">
+                            <option value="Cash">Cash</option>
+                            <option value="Bank">Bank</option>
+                            <option value="Mobile Money">Mobile Money</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="transferAmt" class="block text-xs font-semibold mb-1" style="color: var(--text-dim);">Amount (MK)</label>
+                        <input type="number" id="transferAmt" min="0" step="100" class="field-input tabular-nums" inputmode="decimal" placeholder="e.g. 20000">
+                    </div>
+                    <div>
+                        <label for="transferFee" class="block text-xs font-semibold mb-1" style="color: var(--text-dim);">Fee (MK, Optional)</label>
+                        <input type="number" id="transferFee" min="0" step="100" class="field-input tabular-nums" inputmode="decimal" placeholder="0">
+                    </div>
+                </div>
+                <div>
+                    <label for="transferDesc" class="block text-xs font-semibold mb-1" style="color: var(--text-dim);">Note (Optional)</label>
+                    <input type="text" id="transferDesc" class="field-input" placeholder="e.g. Agent Cash-Out, ATM Withdrawal">
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeTransferModal()" class="btn-ghost">Cancel</button>
+                <button onclick="saveTransfer()" class="btn-accent px-5 py-2.5 text-sm">Transfer Funds</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Category Spending Caps Modal -->
     <div id="capsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
         <div class="glass-card w-full max-w-md max-h-[90vh] overflow-y-auto custom-scroll p-6 space-y-4">
@@ -1369,6 +1421,7 @@
         let quickPresets = [...DEFAULT_PRESETS];
         let recurringBills = [];
         let incomeEntries = [];
+        let transferEntries = [];
         let categoryCaps = {};
 
         try { entries = JSON.parse(safeGet('commander_v4_ledger', '[]')); } catch (e) { entries = []; }
@@ -1396,6 +1449,10 @@
         try {
             const savedIncome = JSON.parse(safeGet('commander_v4_income', 'null'));
             if (Array.isArray(savedIncome)) incomeEntries = savedIncome;
+        } catch (e) {}
+        try {
+            const savedTransfers = JSON.parse(safeGet('commander_v4_transfers', 'null'));
+            if (Array.isArray(savedTransfers)) transferEntries = savedTransfers;
         } catch (e) {}
         try {
             const savedCaps = JSON.parse(safeGet('commander_v4_caps', 'null'));
@@ -1450,6 +1507,7 @@
                     closeWalletsModal();
                     closeBillModal();
                     closeTopUpModal();
+                    closeTransferModal();
                     closeCapsModal();
                     closePinModal();
                     closeInstallHelpModal();
@@ -1495,7 +1553,7 @@
         // Service Worker Registration
         if ('serviceWorker' in navigator) {
             try {
-                navigator.serviceWorker.register('./sw.js?ver=51.0.0')
+                navigator.serviceWorker.register('./sw.js?ver=52.0.0')
                     .then((reg) => { reg.update(); })
                     .catch(() => {});
             } catch (e) {}
@@ -1533,7 +1591,7 @@
             [
                 'budgetModal', 'settingsModal', 'aboutModal', 'installHelpModal',
                 'wipeModal', 'editTxModal', 'walletsModal', 'billModal',
-                'topUpModal', 'capsModal', 'pinModal'
+                'topUpModal', 'transferModal', 'capsModal', 'pinModal'
             ].forEach((id) => {
                 const modalEl = document.getElementById(id);
                 if (!modalEl) return;
@@ -2226,7 +2284,8 @@
             const opts = [
                 { key: 'all', label: 'All Entries' },
                 { key: 'expenses', label: 'Expenses' },
-                { key: 'income', label: 'Top-Ups' }
+                { key: 'income', label: 'Top-Ups' },
+                { key: 'transfers', label: 'Transfers' }
             ];
             el.innerHTML = opts.map(o => `<button class="pill-btn ${activeLedgerType === o.key ? 'active' : ''}" onclick="setLedgerType('${o.key}')">${o.label}</button>`).join('');
         }
@@ -2367,6 +2426,81 @@
             safeSet('commander_v4_income', JSON.stringify(incomeEntries));
             updateUI();
             showToast('Top-up record removed');
+        }
+
+        // Wallet-to-Wallet Transfers (with optional Fee)
+        function openTransferModal() {
+            document.getElementById('transferFrom').value = 'Mobile Money';
+            document.getElementById('transferTo').value = 'Cash';
+            document.getElementById('transferAmt').value = '';
+            document.getElementById('transferFee').value = '';
+            document.getElementById('transferDesc').value = '';
+            document.getElementById('transferModal').classList.remove('hidden');
+        }
+
+        function closeTransferModal() {
+            document.getElementById('transferModal').classList.add('hidden');
+        }
+
+        function saveTransfer() {
+            const fromWallet = document.getElementById('transferFrom').value || 'Mobile Money';
+            const toWallet = document.getElementById('transferTo').value || 'Cash';
+            const amt = parseFloat(document.getElementById('transferAmt').value);
+            const feeRaw = parseFloat(document.getElementById('transferFee').value);
+            const fee = (!isNaN(feeRaw) && feeRaw > 0) ? Math.round(feeRaw) : 0;
+            const note = document.getElementById('transferDesc').value.trim();
+
+            if (fromWallet === toWallet) {
+                showToast('Select two different wallets');
+                return;
+            }
+            if (isNaN(amt) || amt <= 0) {
+                showToast('Enter a valid transfer amount in MK');
+                return;
+            }
+
+            const totalDebit = amt + fee;
+            walletBalances[fromWallet] = Math.max(0, Number(walletBalances[fromWallet] || 0) - totalDebit);
+            walletBalances[toWallet] = Number(walletBalances[toWallet] || 0) + amt;
+            safeSet('commander_v4_wallets', JSON.stringify(walletBalances));
+
+            const now = Date.now();
+            const label = note || `${fromWallet === 'Mobile Money' ? 'Mobile' : fromWallet} to ${toWallet === 'Mobile Money' ? 'Mobile' : toWallet}`;
+            transferEntries.unshift({
+                id: now,
+                desc: label,
+                fromWallet,
+                toWallet,
+                amt,
+                fee,
+                timestamp: now
+            });
+            safeSet('commander_v4_transfers', JSON.stringify(transferEntries));
+
+            if (fee > 0) {
+                entries.unshift({
+                    id: now + 1,
+                    amt: fee,
+                    desc: `${label} (Fee)`,
+                    category: 'Other',
+                    wallet: fromWallet,
+                    timestamp: now
+                });
+                safeSet('commander_v4_ledger', JSON.stringify(entries));
+            }
+
+            closeTransferModal();
+            updateUI();
+            showToast(fee > 0
+                ? `Transferred MK ${Math.round(amt).toLocaleString()} (+MK ${fee.toLocaleString()} fee logged)`
+                : `Transferred MK ${Math.round(amt).toLocaleString()} to ${toWallet}`);
+        }
+
+        function deleteTransfer(id) {
+            transferEntries = transferEntries.filter(t => t.id !== id);
+            safeSet('commander_v4_transfers', JSON.stringify(transferEntries));
+            updateUI();
+            showToast('Transfer record removed');
         }
 
         // Category Spending Caps
@@ -2809,26 +2943,33 @@
             };
 
             const combinedLedger = [
-                ...(activeLedgerType === 'income' ? [] : entries.map(e => ({ ...e, ledgerKind: 'expense' }))),
-                ...(activeLedgerType === 'expenses' ? [] : incomeEntries.map(x => ({ ...x, category: 'Top-Up', ledgerKind: 'income' })))
+                ...(activeLedgerType === 'all' || activeLedgerType === 'expenses' ? entries.map(e => ({ ...e, ledgerKind: 'expense' })) : []),
+                ...(activeLedgerType === 'all' || activeLedgerType === 'income' ? incomeEntries.map(x => ({ ...x, category: 'Top-Up', ledgerKind: 'income' })) : []),
+                ...(activeLedgerType === 'all' || activeLedgerType === 'transfers' ? transferEntries.map(t => ({ ...t, category: 'Transfer', ledgerKind: 'transfer' })) : [])
             ].sort((a, b) => Number(b.timestamp || 0) - Number(a.timestamp || 0));
 
             const filtered = combinedLedger.filter(item => {
                 const isIncome = item.ledgerKind === 'income';
-                const cat = isIncome ? 'Top-Up' : (item.category || 'Other');
-                const wal = item.wallet || (isIncome ? 'Bank' : 'Cash');
+                const isTransfer = item.ledgerKind === 'transfer';
+                const cat = isIncome ? 'Top-Up' : isTransfer ? 'Transfer' : (item.category || 'Other');
+                const wal = isTransfer ? `${item.fromWallet || ''} ${item.toWallet || ''}` : (item.wallet || (isIncome ? 'Bank' : 'Cash'));
                 const ts = Number(item.timestamp || 0);
                 const matchesCat = isIncome
                     ? (activeLedgerType === 'income' || activeCategoryFilter === 'All')
-                    : (activeCategoryFilter === 'All' || cat === activeCategoryFilter);
+                    : isTransfer
+                        ? (activeLedgerType === 'transfers' || activeCategoryFilter === 'All')
+                        : (activeCategoryFilter === 'All' || cat === activeCategoryFilter);
                 const matchesQuery = !q || (item.desc || '').toLowerCase().includes(q) || cat.toLowerCase().includes(q) || wal.toLowerCase().includes(q);
                 return matchesCat && matchesQuery && matchesDateRange(ts);
             });
 
             const filteredExpensesSum = filtered.filter(i => i.ledgerKind === 'expense').reduce((sum, e) => sum + Number(e.amt || 0), 0);
             const filteredIncomeSum = filtered.filter(i => i.ledgerKind === 'income').reduce((sum, e) => sum + Number(e.amt || 0), 0);
+            const filteredTransferSum = filtered.filter(i => i.ledgerKind === 'transfer').reduce((sum, t) => sum + Number(t.amt || 0), 0);
             if (activeLedgerType === 'income') {
                 document.getElementById('historySummary').innerText = `${filtered.length} of ${incomeEntries.length} top-up${incomeEntries.length === 1 ? '' : 's'} • +${formatMK(filteredIncomeSum)}`;
+            } else if (activeLedgerType === 'transfers') {
+                document.getElementById('historySummary').innerText = `${filtered.length} of ${transferEntries.length} transfer${transferEntries.length === 1 ? '' : 's'} • ${formatMK(filteredTransferSum)}`;
             } else if (activeLedgerType === 'expenses') {
                 document.getElementById('historySummary').innerText = `${filtered.length} of ${entries.length} expense${entries.length === 1 ? '' : 's'} • ${formatMK(filteredExpensesSum)}`;
             } else {
@@ -2837,8 +2978,29 @@
 
             document.getElementById('historyList').innerHTML = filtered.slice(0, 30).map(item => {
                 const isIncome = item.ledgerKind === 'income';
+                const isTransfer = item.ledgerKind === 'transfer';
                 const wal = item.wallet || (isIncome ? 'Bank' : 'Cash');
                 const dt = new Date(item.timestamp).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+                if (isTransfer) {
+                    const fromShort = item.fromWallet === 'Mobile Money' ? 'Mobile' : (item.fromWallet || 'Bank');
+                    const toShort = item.toWallet === 'Mobile Money' ? 'Mobile' : (item.toWallet || 'Cash');
+                    const feePart = item.fee > 0 ? ` • Fee ${formatMK(item.fee)}` : '';
+                    return `
+                        <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border" style="border-color: var(--border); background: var(--card-subtle);">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span class="w-9 h-9 rounded-xl flex items-center justify-center text-xs font-extrabold tracking-tight shrink-0" style="background: rgba(59, 130, 246, 0.14); color: #3b82f6;">TX</span>
+                                <div class="min-w-0">
+                                    <div class="font-semibold text-sm truncate">${escapeHTML(item.desc)}</div>
+                                    <div class="text-xs truncate" style="color: var(--text-dim);">Transfer • ${escapeHTML(fromShort)} &rarr; ${escapeHTML(toShort)}${feePart} • ${dt}</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <span class="font-bold text-sm tabular-nums mr-1">${formatMK(item.amt)}</span>
+                                <button onclick="deleteTransfer(${item.id})" class="p-1.5 rounded-lg text-xs font-bold opacity-70 hover:opacity-100 transition-transform active:scale-90" style="color: var(--danger);" title="Delete">✕</button>
+                            </div>
+                        </div>
+                    `;
+                }
                 if (isIncome) {
                     return `
                         <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border" style="border-color: var(--border); background: var(--card-subtle);">
