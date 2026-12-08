@@ -10,7 +10,7 @@
 
     <link rel="manifest" href="./manifest.json">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22bgGrad%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23047857%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%23059669%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2310b981%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22accentGrad%22%20x1%3D%220%25%22%20y1%3D%22100%25%22%20x2%3D%22100%25%22%20y2%3D%220%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23d1fae5%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ffffff%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22url%28%23bgGrad%29%22/%3E%0A%20%20%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%22484%22%20height%3D%22484%22%20rx%3D%22100%22%20fill%3D%22none%22%20stroke%3D%22rgba%28255%2C255%2C255%2C0.12%29%22%20stroke-width%3D%223%22/%3E%0A%20%20%3C%21--%20Centered%20upward%20wealth%20bars%20--%3E%0A%20%20%3Crect%20x%3D%22118%22%20y%3D%22346%22%20width%3D%2246%22%20height%3D%2258%22%20rx%3D%2212%22%20fill%3D%22rgba%28255%2C255%2C255%2C0.28%29%22/%3E%0A%20%20%3Crect%20x%3D%22188%22%20y%3D%22316%22%20width%3D%2246%22%20height%3D%2288%22%20rx%3D%2212%22%20fill%3D%22rgba%28255%2C255%2C255%2C0.44%29%22/%3E%0A%20%20%3Crect%20x%3D%22258%22%20y%3D%22282%22%20width%3D%2246%22%20height%3D%22122%22%20rx%3D%2212%22%20fill%3D%22rgba%28255%2C255%2C255%2C0.68%29%22/%3E%0A%20%20%3Crect%20x%3D%22328%22%20y%3D%22240%22%20width%3D%2246%22%20height%3D%22164%22%20rx%3D%2212%22%20fill%3D%22url%28%23accentGrad%29%22/%3E%0A%20%20%3C%21--%20Upward%20trend%20chevron%20--%3E%0A%20%20%3Cpath%20d%3D%22M126%20248%20L220%20184%20L280%20212%20L386%20126%22%20fill%3D%22none%22%20stroke%3D%22%23a7f3d0%22%20stroke-width%3D%2220%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%3Cpath%20d%3D%22M340%20122%20L392%20120%20L390%20172%22%20fill%3D%22none%22%20stroke%3D%22%23a7f3d0%22%20stroke-width%3D%2220%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%0A%20%20%3C%21--%20Crisp%20MK%20monogram%20--%3E%0A%20%20%3Ctext%20x%3D%22118%22%20y%3D%22176%22%20font-family%3D%22Inter%2C%20system-ui%2C%20-apple-system%2C%20BlinkMacSystemFont%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2294%22%20letter-spacing%3D%22-4%22%20fill%3D%22%23ffffff%22%3EMK%3C/text%3E%0A%3C/svg%3E">
-    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2454/2454282.png">
+    <link rel="apple-touch-icon" href="./icon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -334,195 +334,225 @@
 
     <!-- Main Dashboard (Desktop Bento Command Grid + Mobile Home Tab) -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 lg:pb-10">
-        <div id="mainHomeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Quick Start Empty-State Banner (shown when 0 transactions) -->
+        <section id="quickStartBanner" class="hidden glass-card p-4 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="border-left: 4px solid var(--accent);">
+            <div class="min-w-0">
+                <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent);">Quick Start</div>
+                <p class="text-xs sm:text-sm font-medium mt-0.5" style="color: var(--text-main);">Set your monthly budget and wallet balances, or load sample transactions to explore the dashboard.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button onclick="openBudgetModal()" class="btn-ghost text-xs px-3 py-1.5">Set Budget</button>
+                <button onclick="openWalletsModal()" class="btn-ghost text-xs px-3 py-1.5">Set Wallets</button>
+                <button onclick="loadSampleData()" class="btn-accent text-xs px-3.5 py-1.5">Load Sample Data</button>
+                <button onclick="dismissQuickStart()" class="text-xs font-semibold px-2 py-1" style="color: var(--text-dim);" aria-label="Dismiss Quick Start">Dismiss</button>
+            </div>
+        </section>
 
-            <!-- BENTO ROW 1, COL 1: Hero Daily Budget Card -->
-            <section class="sm:col-span-1 lg:col-span-4 glass-card p-6 relative overflow-hidden flex flex-col justify-between" style="border-top: 4px solid var(--accent); background-image: radial-gradient(circle at top right, var(--accent-soft), transparent 60%);">
-                <div>
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                        <div>
+        <div id="mainHomeGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+            <!-- LEFT COMMAND COLUMN (4 cols on desktop) -->
+            <div class="lg:col-span-4 space-y-5">
+                <!-- Hero Daily Budget Card -->
+                <section class="glass-card p-5 relative overflow-hidden flex flex-col justify-between" style="border-top: 4px solid var(--accent); background-image: radial-gradient(circle at top right, var(--accent-soft), transparent 60%);">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1">
                             <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Daily Budget Left</span>
-                            <div id="runwaySubtitle" class="text-[11px] font-medium mt-0.5" style="color: var(--text-dim);">Until end of month</div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button onclick="openBudgetModal()" class="pill-btn text-[11px] px-2.5 py-1" style="border-color: var(--accent); color: var(--accent);">Edit Budget</button>
+                                <span id="statusBadge" class="px-2.5 py-1 rounded-full text-xs font-bold">On Track</span>
+                            </div>
                         </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <button onclick="openBudgetModal()" class="pill-btn text-[11px] px-2.5 py-1" style="border-color: var(--accent); color: var(--accent);">Edit Budget</button>
-                            <span id="statusBadge" class="px-2.5 py-1 rounded-full text-xs font-bold">On Track</span>
+                        <div id="runwaySubtitle" class="text-[11px] font-medium mb-3" style="color: var(--text-dim);">Until end of month</div>
+
+                        <div class="flex items-baseline gap-2 my-1">
+                            <span class="text-sm font-bold" style="color: var(--text-dim);">MK</span>
+                            <div id="dailyDisplay" class="text-4xl sm:text-[2.65rem] font-extrabold tracking-tight tabular-nums leading-none">0</div>
                         </div>
-                    </div>
 
-                    <div class="flex items-baseline gap-2 my-2">
-                        <span class="text-sm font-bold" style="color: var(--text-dim);">MK</span>
-                        <div id="dailyDisplay" class="text-4xl sm:text-5xl font-extrabold tracking-tight tabular-nums">0</div>
-                    </div>
-
-                    <div class="w-full h-2.5 rounded-full overflow-hidden my-4" style="background: var(--border);">
-                        <div id="progBar" class="h-full rounded-full transition-all duration-500" style="width: 0%; background: var(--accent);"></div>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-3 gap-2 pt-3 border-t text-center" style="border-color: var(--border);">
-                    <div>
-                        <div class="text-[11px] font-semibold uppercase" style="color: var(--text-dim);">Spent</div>
-                        <div id="spentMonthLabel" class="text-sm font-bold tabular-nums mt-0.5">MK 0</div>
-                    </div>
-                    <div>
-                        <div class="text-[11px] font-semibold uppercase" style="color: var(--text-dim);">Remaining</div>
-                        <div id="leftMonthLabel" class="text-sm font-bold tabular-nums mt-0.5">MK 0</div>
-                    </div>
-                    <div>
-                        <div class="text-[11px] font-semibold uppercase" style="color: var(--text-dim);">Days Left</div>
-                        <div id="daysLeftLabel" class="text-sm font-bold tabular-nums mt-0.5">0</div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- BENTO ROW 1, COL 2: Multi-Wallet Balances & Top-Ups -->
-            <section class="sm:col-span-1 lg:col-span-4 glass-card p-6 flex flex-col justify-between">
-                <div>
-                    <div class="flex items-center justify-between gap-2 mb-3">
-                        <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Wallets</h2>
-                        <div class="flex items-center gap-2.5 shrink-0">
-                            <button onclick="openTopUpModal()" class="pill-btn text-[11px] px-2.5 py-1" style="border-color: var(--accent); color: var(--accent);">+ Top Up</button>
-                            <button onclick="openWalletsModal()" class="text-xs font-semibold hover:underline" style="color: var(--text-dim);">Set Balances</button>
+                        <div class="w-full h-2 rounded-full overflow-hidden my-4" style="background: var(--border);">
+                            <div id="progBar" class="h-full rounded-full transition-all duration-500" style="width: 0%; background: var(--accent);"></div>
                         </div>
                     </div>
-                    <div id="walletsGrid" class="grid grid-cols-3 gap-2"></div>
-                    <div id="walletSplitBar" class="mt-3 h-2 w-full rounded-full overflow-hidden flex gap-0.5" style="background: var(--border);"></div>
-                </div>
-                <div id="recentTopUpsBox" class="mt-3 pt-3 border-t space-y-1.5 text-xs" style="border-color: var(--border);"></div>
-            </section>
 
-            <!-- BENTO ROW 1, COL 3: Desktop Add Expense Slot -->
-            <div id="desktopDeploySlot" class="hidden lg:block lg:col-span-4"></div>
+                    <div class="grid grid-cols-3 gap-2 pt-3 border-t text-center" style="border-color: var(--border);">
+                        <div>
+                            <div class="text-[10px] font-semibold uppercase" style="color: var(--text-dim);">Spent</div>
+                            <div id="spentMonthLabel" class="text-xs sm:text-sm font-bold tabular-nums mt-0.5">MK 0</div>
+                        </div>
+                        <div>
+                            <div class="text-[10px] font-semibold uppercase" style="color: var(--text-dim);">Remaining</div>
+                            <div id="leftMonthLabel" class="text-xs sm:text-sm font-bold tabular-nums mt-0.5">MK 0</div>
+                        </div>
+                        <div>
+                            <div class="text-[10px] font-semibold uppercase" style="color: var(--text-dim);">Days Left</div>
+                            <div id="daysLeftLabel" class="text-xs sm:text-sm font-bold tabular-nums mt-0.5">0</div>
+                        </div>
+                    </div>
+                </section>
 
-            <!-- BENTO ROW 2, LEFT (5 cols): Live Basket + Recurring Bills -->
-            <div class="sm:col-span-2 lg:col-span-5 space-y-6">
+                <!-- Desktop Add Expense Slot -->
+                <div id="desktopDeploySlot" class="hidden lg:block"></div>
+
                 <!-- Live Basket (shown only when items are staged) -->
-                <section id="basketCard" class="hidden glass-card p-6">
-                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <section id="basketCard" class="hidden glass-card p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
                         <div>
                             <h2 id="basketHeader" class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Live Basket (0)</h2>
-                            <div id="basketTotal" class="text-2xl font-extrabold tabular-nums mt-0.5" style="color: var(--accent);">MK 0</div>
+                            <div id="basketTotal" class="text-xl font-extrabold tabular-nums mt-0.5" style="color: var(--accent);">MK 0</div>
                         </div>
-                        <button id="payBtn" onclick="checkout()" class="hidden btn-accent px-5 py-2.5 text-xs uppercase tracking-wider">
+                        <button id="payBtn" onclick="checkout()" class="hidden btn-accent px-4 py-2 text-xs uppercase tracking-wider">
                             Confirm Purchase
                         </button>
                     </div>
                     <div id="basketList" class="space-y-2.5"></div>
                 </section>
 
-                <!-- Recurring Bills & Reminders -->
-                <section class="glass-card p-6">
-                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                        <div>
-                            <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Recurring Bills</h2>
-                            <p id="billsSummary" class="text-xs mt-0.5" style="color: var(--text-dim);">No monthly bills scheduled</p>
+                <!-- Desktop Data, Backups & Archives Slot -->
+                <div id="desktopDataSlot" class="hidden lg:block">
+                    <section id="dataSection" class="glass-card p-5">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Data, Backups &amp; Archives</h2>
+                            <button onclick="openAboutModal()" class="pill-btn text-[11px] px-2.5 py-1" style="border-color: var(--accent); color: var(--accent);">About &amp; Policy</button>
                         </div>
-                        <button onclick="openBillModal()" class="btn-ghost text-xs px-3 py-2">+ Add Bill</button>
-                    </div>
-                    <div id="billsList" class="space-y-2.5"></div>
-                </section>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="exportToCSV()" class="btn-ghost w-full min-w-0 text-xs truncate">Export CSV</button>
+                            <button onclick="exportToJSON()" class="btn-ghost w-full min-w-0 text-xs truncate">Backup JSON</button>
+                            <button onclick="document.getElementById('fileInput').click()" class="btn-ghost col-span-2 w-full min-w-0 text-xs truncate">Import JSON Backup</button>
+                        </div>
+                        <input type="file" id="fileInput" class="hidden" accept=".json" onchange="importBackup(event)">
+
+                        <div id="archiveScoreboard" class="mt-4 pt-4 border-t text-xs space-y-1.5" style="border-color: var(--border); color: var(--text-dim);">
+                            No archived months yet.
+                        </div>
+                    </section>
+                </div>
             </div>
 
-            <!-- BENTO ROW 2, RIGHT (7 cols): Monthly Analytics & Category Caps -->
-            <section class="sm:col-span-2 lg:col-span-7 glass-card p-6">
-                <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Monthly Analytics</h2>
-                    <span id="analyticsSub" class="hidden lg:inline text-xs font-medium" style="color: var(--text-dim);">Current Month</span>
-                    <button onclick="switchMobileTab('trend')" class="lg:hidden text-xs font-semibold hover:underline" style="color: var(--accent);">View Daily Spend Trend</button>
+            <!-- RIGHT WORKSPACE COLUMN (8 cols on desktop) -->
+            <div class="lg:col-span-8 space-y-5">
+                <!-- Row 1: Wallets + Recurring Bills (2-up balanced row) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+                    <!-- Multi-Wallet Balances & Top-Ups -->
+                    <section class="glass-card p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Wallets</h2>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <button onclick="openTopUpModal()" class="pill-btn text-[11px] px-2.5 py-1" style="border-color: var(--accent); color: var(--accent);">+ Top Up</button>
+                                    <button onclick="openWalletsModal()" class="text-xs font-semibold hover:underline" style="color: var(--text-dim);">Set Balances</button>
+                                </div>
+                            </div>
+                            <div id="walletsGrid" class="grid grid-cols-3 gap-2"></div>
+                            <div id="walletSplitBar" class="mt-3 h-2 w-full rounded-full overflow-hidden flex gap-0.5" style="background: var(--border);"></div>
+                        </div>
+                        <div id="recentTopUpsBox" class="mt-3 pt-3 border-t space-y-1.5 text-xs" style="border-color: var(--border);"></div>
+                    </section>
+
+                    <!-- Recurring Bills & Reminders -->
+                    <section class="glass-card p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <div>
+                                    <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Recurring Bills</h2>
+                                    <p id="billsSummary" class="text-[11px] mt-0.5" style="color: var(--text-dim);">No monthly bills scheduled</p>
+                                </div>
+                                <button onclick="openBillModal()" class="btn-ghost text-xs px-3 py-1.5 shrink-0">+ Add Bill</button>
+                            </div>
+                            <div id="billsList" class="space-y-2"></div>
+                        </div>
+                    </section>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <div class="p-4 rounded-2xl border" style="border-color: var(--border); background: var(--card-subtle);">
-                        <h3 class="text-xs font-bold mb-3" style="color: var(--text-dim);">Spending by Category</h3>
-                        <div class="relative h-56">
-                            <canvas id="categoryChart"></canvas>
-                        </div>
-                    </div>
-                    <div id="desktopTrendSlot" class="hidden lg:block"></div>
-                </div>
-                <div id="monthComparisonBar" class="mt-5 pt-4 border-t grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs" style="border-color: var(--border);"></div>
-                <div class="mt-5 pt-4 border-t" style="border-color: var(--border);">
-                    <div class="flex items-center justify-between gap-2 mb-3">
-                        <h3 class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Category Spending Caps</h3>
-                        <button onclick="openCapsModal()" class="text-xs font-semibold hover:underline" style="color: var(--accent);">Set Caps</button>
-                    </div>
-                    <div id="categoryCapsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-                </div>
-            </section>
-
-            <!-- BENTO ROW 3: Transactions (8 cols) + Data, Backups & Archives (4 cols) -->
-            <div id="desktopHistorySlot" class="hidden lg:block lg:col-span-8">
-                <section id="historySection" class="glass-card p-6">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-                        <div>
-                            <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Transactions</h2>
-                            <p id="historySummary" class="text-xs mt-0.5" style="color: var(--text-dim);">0 recorded transactions</p>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <input type="text" id="searchInput" class="field-input py-2 px-3 text-sm sm:w-56" placeholder="Search items..." oninput="updateUI()">
-                        </div>
+                <!-- Row 2: Monthly Analytics & Category Caps -->
+                <section class="glass-card p-5">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Monthly Analytics</h2>
+                        <span id="analyticsSub" class="hidden lg:inline text-xs font-medium" style="color: var(--text-dim);">Current Month</span>
+                        <button onclick="switchMobileTab('trend')" class="lg:hidden text-xs font-semibold hover:underline" style="color: var(--accent);">View Daily Spend Trend</button>
                     </div>
 
-                    <!-- Filter Row: Entry Type + Date Range -->
-                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2">
-                        <div id="ledgerTypePills" class="flex items-center gap-1.5 overflow-x-auto custom-scroll"></div>
-                        <select id="dateFilterSelect" class="field-input w-auto py-1.5 px-3 text-xs font-semibold" onchange="setDateFilter(this.value)" aria-label="Date range filter">
-                            <option value="all">All Dates</option>
-                            <option value="today">Today</option>
-                            <option value="week">This Week</option>
-                            <option value="month">This Month</option>
-                            <option value="lastMonth">Last Month</option>
-                            <option value="custom">Custom Range</option>
-                        </select>
-                    </div>
-                    <div id="customDateRange" class="hidden grid grid-cols-2 gap-2 mb-3">
-                        <div>
-                            <label for="filterDateFrom" class="block text-[10px] font-semibold uppercase mb-1" style="color: var(--text-dim);">From</label>
-                            <input type="date" id="filterDateFrom" class="field-input py-1.5 px-2.5 text-xs" onchange="updateUI()">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                        <div class="p-4 rounded-2xl border" style="border-color: var(--border); background: var(--card-subtle);">
+                            <h3 class="text-xs font-bold mb-3" style="color: var(--text-dim);">Spending by Category</h3>
+                            <div class="relative h-52">
+                                <canvas id="categoryChart"></canvas>
+                            </div>
                         </div>
-                        <div>
-                            <label for="filterDateTo" class="block text-[10px] font-semibold uppercase mb-1" style="color: var(--text-dim);">To</label>
-                            <input type="date" id="filterDateTo" class="field-input py-1.5 px-2.5 text-xs" onchange="updateUI()">
-                        </div>
+                        <div id="desktopTrendSlot" class="hidden lg:block"></div>
                     </div>
-
-                    <!-- Category Filter Pills -->
-                    <div id="filterPills" class="flex items-center gap-2 overflow-x-auto pb-2 mb-4 custom-scroll"></div>
-
-                    <div id="historyList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-
-                    <div class="mt-6 pt-4 border-t flex flex-wrap items-center justify-between gap-3" style="border-color: var(--border);">
-                        <button onclick="loadSampleData()" class="text-xs font-semibold hover:underline" style="color: var(--accent);">
-                            Load Sample Data
-                        </button>
-                        <button onclick="openWipeModal()" class="text-xs font-bold opacity-75 hover:opacity-100" style="color: var(--danger);">
-                            WIPE ALL SYSTEM DATA
-                        </button>
+                    <div id="monthComparisonBar" class="mt-4 pt-4 border-t grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs" style="border-color: var(--border);"></div>
+                    <div class="mt-4 pt-4 border-t" style="border-color: var(--border);">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <div class="flex items-center gap-2">
+                                <h3 class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Category Spending Caps</h3>
+                                <span id="capsCountBadge" class="text-[11px] font-semibold" style="color: var(--text-dim);"></span>
+                            </div>
+                            <div class="flex items-center gap-2.5 shrink-0">
+                                <button id="toggleCapsBtn" onclick="toggleCapsCollapse()" class="pill-btn text-[11px] px-2.5 py-0.5">Show</button>
+                                <button onclick="openCapsModal()" class="text-xs font-semibold hover:underline" style="color: var(--accent);">Set Caps</button>
+                            </div>
+                        </div>
+                        <div id="categoryCapsList" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-2.5"></div>
                     </div>
                 </section>
-            </div>
 
-            <div id="desktopDataSlot" class="hidden lg:block lg:col-span-4">
-                <section id="dataSection" class="glass-card p-6">
-                    <h2 class="text-xs font-bold uppercase tracking-wider mb-3" style="color: var(--text-dim);">Data, Backups & Archives</h2>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button onclick="exportToCSV()" class="btn-ghost w-full min-w-0 text-xs sm:text-sm truncate">Export CSV</button>
-                        <button onclick="exportToJSON()" class="btn-ghost w-full min-w-0 text-xs sm:text-sm truncate">Backup JSON</button>
-                        <button onclick="document.getElementById('fileInput').click()" class="btn-ghost col-span-2 w-full min-w-0 text-xs sm:text-sm truncate">Import JSON Backup</button>
-                    </div>
-                    <input type="file" id="fileInput" class="hidden" accept=".json" onchange="importBackup(event)">
+                <!-- Row 3: Transactions -->
+                <div id="desktopHistorySlot" class="hidden lg:block">
+                    <section id="historySection" class="glass-card p-5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                            <div>
+                                <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Transactions</h2>
+                                <p id="historySummary" class="text-xs mt-0.5" style="color: var(--text-dim);">0 recorded transactions</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <input type="text" id="searchInput" class="field-input py-2 px-3 text-sm sm:w-56" placeholder="Search items..." oninput="updateUI()">
+                            </div>
+                        </div>
 
-                    <div id="archiveScoreboard" class="mt-4 pt-4 border-t text-xs space-y-1.5" style="border-color: var(--border); color: var(--text-dim);">
-                        No archived months yet.
-                    </div>
-                </section>
+                        <!-- Filter Row: Entry Type + Date Range -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2">
+                            <div id="ledgerTypePills" class="flex items-center gap-1.5 overflow-x-auto custom-scroll"></div>
+                            <select id="dateFilterSelect" class="field-input w-auto py-1.5 px-3 text-xs font-semibold" onchange="setDateFilter(this.value)" aria-label="Date range filter">
+                                <option value="all">All Dates</option>
+                                <option value="today">Today</option>
+                                <option value="week">This Week</option>
+                                <option value="month">This Month</option>
+                                <option value="lastMonth">Last Month</option>
+                                <option value="custom">Custom Range</option>
+                            </select>
+                        </div>
+                        <div id="customDateRange" class="hidden grid grid-cols-2 gap-2 mb-3">
+                            <div>
+                                <label for="filterDateFrom" class="block text-[10px] font-semibold uppercase mb-1" style="color: var(--text-dim);">From</label>
+                                <input type="date" id="filterDateFrom" class="field-input py-1.5 px-2.5 text-xs" onchange="updateUI()">
+                            </div>
+                            <div>
+                                <label for="filterDateTo" class="block text-[10px] font-semibold uppercase mb-1" style="color: var(--text-dim);">To</label>
+                                <input type="date" id="filterDateTo" class="field-input py-1.5 px-2.5 text-xs" onchange="updateUI()">
+                            </div>
+                        </div>
+
+                        <!-- Category Filter Pills -->
+                        <div id="filterPills" class="flex items-center gap-2 overflow-x-auto pb-2 mb-4 custom-scroll"></div>
+
+                        <div id="historyList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+
+                        <div class="mt-5 pt-4 border-t flex flex-wrap items-center justify-between gap-3" style="border-color: var(--border);">
+                            <button onclick="loadSampleData()" class="text-xs font-semibold hover:underline" style="color: var(--accent);">
+                                Load Sample Data
+                            </button>
+                            <button onclick="openWipeModal()" class="text-xs font-bold opacity-75 hover:opacity-100" style="color: var(--danger);">
+                                WIPE ALL SYSTEM DATA
+                            </button>
+                        </div>
+                    </section>
+                </div>
             </div>
         </div>
 
         <!-- MOBILE BOTTOM-DOCK TAB PANELS (< 1024px) -->
         <div id="mobileTabPanels" class="lg:hidden space-y-5">
-            <!-- Mobile Tab: Add Expense -->
+            <!-- Mobile Tab: Deploy & Budget -->
             <div id="mobileTabDeploy" class="hidden space-y-4">
                 <div class="p-3.5 rounded-2xl border flex items-center justify-between" style="border-color: var(--border); background: var(--card);">
                     <span class="text-xs font-semibold" style="color: var(--text-dim);">Daily Budget Left</span>
@@ -530,22 +560,24 @@
                 </div>
 
                 <div id="mobileDeploySlot">
-                    <section id="deploySection" class="glass-card p-6 h-full flex flex-col justify-between">
+                    <section id="deploySection" class="glass-card p-5 flex flex-col justify-between">
                         <div>
-                            <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center justify-between gap-2 mb-3.5">
                                 <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Add Expense</h2>
-                                <span id="rateHint" class="text-[11px] font-medium" style="color: var(--text-dim);">1 USD = MK 1,730</span>
+                                <button type="button" id="fxToggleBtn" onclick="toggleForeignCurrency()" class="pill-btn text-[11px] px-2.5 py-1" title="Convert from USD, ZAR, EUR, or GBP">
+                                    <span id="rateHint">FX · 1 USD = MK 1,730</span>
+                                </button>
                             </div>
 
-                            <div class="space-y-3">
-                                <div class="grid grid-cols-3 gap-2">
-                                    <select id="foreignCurrency" class="field-input col-span-1 font-semibold" onchange="convertCurrency()">
+                            <div class="space-y-2.5">
+                                <div id="foreignCurrencyRow" class="hidden grid grid-cols-3 gap-2 p-2.5 rounded-xl border" style="border-color: var(--border); background: var(--card-subtle);">
+                                    <select id="foreignCurrency" class="field-input col-span-1 py-2 px-2.5 text-xs font-semibold" onchange="convertCurrency()">
                                         <option value="USD">USD</option>
                                         <option value="ZAR">ZAR</option>
                                         <option value="EUR">EUR</option>
                                         <option value="GBP">GBP</option>
                                     </select>
-                                    <input type="number" id="foreignAmt" class="field-input col-span-2 tabular-nums" placeholder="Foreign amount (optional)" inputmode="decimal" oninput="convertCurrency()">
+                                    <input type="number" id="foreignAmt" class="field-input col-span-2 py-2 px-3 text-xs tabular-nums" placeholder="Foreign amount" inputmode="decimal" oninput="convertCurrency()">
                                 </div>
 
                                 <div class="flex items-center gap-1.5">
@@ -559,7 +591,7 @@
                                 </div>
 
                                 <div class="grid grid-cols-2 gap-2">
-                                    <select id="category" class="field-input font-medium">
+                                    <select id="category" class="field-input py-2.5 px-3 text-xs sm:text-[13px] font-medium">
                                         <option value="Groceries">Groceries &amp; Food</option>
                                         <option value="Transport">Transport &amp; Fuel</option>
                                         <option value="Bills">Bills &amp; Utilities</option>
@@ -568,7 +600,7 @@
                                         <option value="Leisure">Leisure &amp; Dining</option>
                                         <option value="Other">Other</option>
                                     </select>
-                                    <select id="wallet" class="field-input font-medium">
+                                    <select id="wallet" class="field-input py-2.5 px-3 text-xs sm:text-[13px] font-medium">
                                         <option value="Cash">Cash</option>
                                         <option value="Bank">Bank</option>
                                         <option value="Mobile Money">Mobile Money</option>
@@ -670,14 +702,14 @@
                 <div id="mobileTrendSlot">
                     <div id="trendCard" class="p-4 rounded-2xl border" style="border-color: var(--border); background: var(--card-subtle);">
                         <h3 class="text-xs font-bold mb-3" style="color: var(--text-dim);">Daily Spend Trend</h3>
-                        <div class="relative h-56">
+                        <div class="relative h-52">
                             <canvas id="trendChart"></canvas>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Mobile Tab: Activity -->
+            <!-- Mobile Tab: Operation History -->
             <div id="mobileTabHistory" class="hidden space-y-4">
                 <div id="mobileHistorySlot"></div>
             </div>
@@ -738,7 +770,7 @@
         </div>
     </nav>
 
-    <!-- Budget & Target Date Modal -->
+        <!-- Budget & Target Date Modal -->
     <div id="budgetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
         <div class="glass-card w-full max-w-md max-h-[90vh] overflow-y-auto custom-scroll p-6 space-y-4">
             <div class="flex items-center justify-between">
@@ -848,10 +880,55 @@
                         <input type="number" id="rateGBP" class="field-input tabular-nums">
                     </div>
                 </div>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button onclick="closeSettingsModal()" class="btn-ghost">Cancel</button>
-                    <button onclick="saveRates()" class="btn-accent px-5 py-2.5 text-sm">Save Rates</button>
+                <div class="flex items-center justify-between gap-2 pt-2">
+                    <button type="button" onclick="closeSettingsModal(); openAboutModal();" class="text-xs font-semibold hover:underline" style="color: var(--accent);">About &amp; Policy</button>
+                    <div class="flex items-center gap-2">
+                        <button onclick="closeSettingsModal()" class="btn-ghost">Cancel</button>
+                        <button onclick="saveRates()" class="btn-accent px-5 py-2.5 text-sm">Save Rates</button>
+                    </div>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About & Policy Modal -->
+    <div id="aboutModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="glass-card w-full max-w-md max-h-[90vh] overflow-y-auto custom-scroll p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 font-extrabold text-white text-xs shadow-sm" style="background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, #ffffff));">
+                        MK
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold leading-tight">About Kwacha Cuban</h3>
+                        <p class="text-[11px]" style="color: var(--text-dim);">Personal Budget &amp; Expense Tracker</p>
+                    </div>
+                </div>
+                <button onclick="closeAboutModal()" class="text-sm font-bold px-2 py-1" style="color: var(--text-dim);">✕</button>
+            </div>
+
+            <div class="p-3.5 rounded-2xl border space-y-2" style="border-color: var(--border); background: var(--card-subtle);">
+                <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-dim);">Developer &amp; Support</div>
+                <div class="flex items-center justify-between gap-2 text-xs">
+                    <span style="color: var(--text-dim);">Email</span>
+                    <a href="mailto:Josephkampenya212@gmail.com" class="font-semibold hover:underline truncate" style="color: var(--accent);">Josephkampenya212@gmail.com</a>
+                </div>
+                <div class="flex items-center justify-between gap-2 text-xs">
+                    <span style="color: var(--text-dim);">Phone / WhatsApp</span>
+                    <a href="tel:+265994026866" class="font-semibold tabular-nums hover:underline" style="color: var(--accent);">265994026866</a>
+                </div>
+            </div>
+
+            <div class="space-y-2.5 text-xs leading-relaxed" style="color: var(--text-dim);">
+                <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-main);">Privacy &amp; Data Policy</div>
+                <p><strong style="color: var(--text-main);">Local-Only Storage:</strong> All budgets, transactions, wallets, recurring bills, and PIN settings stay on your device in local browser storage. Nothing is sent to external servers.</p>
+                <p><strong style="color: var(--text-main);">Your Backups:</strong> You can export your records anytime as CSV or JSON. Clearing browser data removes local entries unless you keep a JSON backup.</p>
+                <p><strong style="color: var(--text-main);">No Tracking or Ads:</strong> Kwacha Cuban does not collect analytics, track your activity, or share your financial data with third parties.</p>
+                <p><strong style="color: var(--text-main);">Disclaimer:</strong> Daily budget figures and exchange rate conversions are estimates for personal planning only.</p>
+            </div>
+
+            <div class="flex justify-end pt-2">
+                <button onclick="closeAboutModal()" class="btn-accent px-5 py-2.5 text-sm">Close</button>
             </div>
         </div>
     </div>
@@ -1182,6 +1259,8 @@
         };
 
         let entries = [];
+        let quickStartDismissed = false;
+        let capsExpanded = null;
         let archives = {};
         let exchangeRates = { ...DEFAULT_RATES };
         let basket = [];
@@ -1322,6 +1401,7 @@
             window.addEventListener('orientationchange', handleViewportOrientationChange);
             window.addEventListener('resize', handleViewportOrientationChange);
 
+
             applyTheme();
             syncPrivacyIcon();
             if (appPin && appPin.length === 4) {
@@ -1339,7 +1419,7 @@
         // Service Worker Registration
         if ('serviceWorker' in navigator) {
             try {
-                navigator.serviceWorker.register('./sw.js?ver=36.0.0')
+                navigator.serviceWorker.register('./sw.js?ver=39.0.0')
                     .then((reg) => { reg.update(); })
                     .catch(() => {});
             } catch (e) {}
@@ -1538,6 +1618,18 @@
             }
         }
 
+        function toggleForeignCurrency() {
+            const row = document.getElementById('foreignCurrencyRow');
+            const btn = document.getElementById('fxToggleBtn');
+            if (!row) return;
+            const isHidden = row.classList.toggle('hidden');
+            if (btn) btn.classList.toggle('active', !isHidden);
+            if (!isHidden) {
+                const f = document.getElementById('foreignAmt');
+                if (f) f.focus();
+            }
+        }
+
         function stepMKInput(id, delta) {
             const el = document.getElementById(id);
             if (!el) return;
@@ -1677,7 +1769,7 @@
             }
         }
 
-        function saveExpenseDirect() {
+                function saveExpenseDirect() {
             const a = document.getElementById('amt');
             const d = document.getElementById('desc');
             const c = document.getElementById('category');
@@ -1915,7 +2007,7 @@
             updateUI();
         }
 
-        // Date Filter Dropdown
+        // Date Filter Pills
         function renderDateFilterPills() {
             const sel = document.getElementById('dateFilterSelect');
             if (sel) sel.value = activeDateFilter;
@@ -2588,10 +2680,28 @@
                 `;
             }
 
+            // Quick Start Banner
+            const qsBanner = document.getElementById('quickStartBanner');
+            if (qsBanner) {
+                qsBanner.classList.toggle('hidden', entries.length > 0 || quickStartDismissed);
+            }
+
             // Category Spending Caps
             const capsEl = document.getElementById('categoryCapsList');
+            const capsBadge = document.getElementById('capsCountBadge');
+            const toggleCapsBtn = document.getElementById('toggleCapsBtn');
             if (capsEl) {
                 const activeCapKeys = Object.keys(CATEGORY_META).filter(cat => Number(categoryCaps[cat] || 0) > 0);
+                if (capsExpanded === null) {
+                    capsExpanded = activeCapKeys.length > 0;
+                }
+                if (capsBadge) {
+                    capsBadge.textContent = activeCapKeys.length > 0 ? `(${activeCapKeys.length} active)` : '(None set)';
+                }
+                if (toggleCapsBtn) {
+                    toggleCapsBtn.textContent = capsExpanded ? 'Hide' : 'Show';
+                }
+                capsEl.classList.toggle('hidden', !capsExpanded);
                 if (activeCapKeys.length === 0) {
                     capsEl.innerHTML = `<p class="col-span-full text-xs" style="color: var(--text-dim);">No category caps set. Tap <b>Set Caps</b> to add monthly limits for Groceries, Transport, or Leisure.</p>`;
                 } else {
@@ -2718,6 +2828,7 @@
                     }
                 }
             });
+
         }
 
         function loadSampleData() {
@@ -2742,6 +2853,23 @@
 
         function closeBudgetModal() {
             document.getElementById('budgetModal').classList.add('hidden');
+        }
+
+        function dismissQuickStart() {
+            quickStartDismissed = true;
+            const qs = document.getElementById('quickStartBanner');
+            if (qs) qs.classList.add('hidden');
+        }
+        function toggleCapsCollapse() {
+            capsExpanded = !capsExpanded;
+            updateUI();
+        }
+
+        function openAboutModal() {
+            document.getElementById('aboutModal').classList.remove('hidden');
+        }
+        function closeAboutModal() {
+            document.getElementById('aboutModal').classList.add('hidden');
         }
 
         function openSettingsModal() {
