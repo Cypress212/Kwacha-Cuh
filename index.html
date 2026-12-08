@@ -314,18 +314,6 @@
             </div>
 
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border" style="border-color: var(--border); background: var(--card-subtle);" title="Theme Accent">
-                    <button onclick="setAccent('emerald')" data-accent-swatch="emerald" class="w-4 h-4 rounded-full transition-transform hover:scale-110" style="background:#059669;" aria-label="Emerald accent"></button>
-                    <button onclick="setAccent('indigo')" data-accent-swatch="indigo" class="w-4 h-4 rounded-full transition-transform hover:scale-110" style="background:#4f46e5;" aria-label="Indigo accent"></button>
-                    <button onclick="setAccent('cyan')" data-accent-swatch="cyan" class="w-4 h-4 rounded-full transition-transform hover:scale-110" style="background:#0891b2;" aria-label="Cyan accent"></button>
-                    <button onclick="setAccent('amber')" data-accent-swatch="amber" class="w-4 h-4 rounded-full transition-transform hover:scale-110" style="background:#d97706;" aria-label="Amber accent"></button>
-                    <button onclick="setAccent('rose')" data-accent-swatch="rose" class="w-4 h-4 rounded-full transition-transform hover:scale-110" style="background:#e11d48;" aria-label="Rose accent"></button>
-                    <span class="w-px h-3.5 mx-0.5" style="background: var(--border);"></span>
-                    <button onclick="setSurfaceTone('cool')" data-surface-btn="cool" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md transition-colors" style="color: var(--text-dim);" title="Cool Surface (Light & Dark)">Cool</button>
-                    <button onclick="setSurfaceTone('warm')" data-surface-btn="warm" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md transition-colors" style="color: var(--text-dim);" title="Warm Surface (Light & Dark)">Warm</button>
-                    <span class="w-px h-3.5 mx-0.5" style="background: var(--border);"></span>
-                    <button id="oledBtn" data-oled-btn onclick="toggleOledMode()" class="text-[10px] font-bold px-1.5 py-0.5 rounded-md transition-colors" style="color: var(--text-dim);" title="Midnight OLED Dark Surface">OLED</button>
-                </div>
                 <button id="installBtn" class="hidden px-3 py-2 rounded-xl text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 transition" onclick="triggerAppInstallation()">
                     Install App
                 </button>
@@ -335,11 +323,10 @@
                 <button id="pinBtn" onclick="openPinModal()" class="btn-ghost flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 p-0" aria-label="PIN Lock Settings" title="4-Digit PIN Lock">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
                 </button>
-                <button onclick="openRatesModal()" class="btn-ghost flex items-center gap-1.5 h-9 sm:h-10 px-2.5 sm:px-3" title="Exchange Rates">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    <span class="hidden sm:inline">Rates</span>
+                <button onclick="openSettingsModal()" class="btn-ghost flex items-center gap-1.5 h-9 sm:h-10 px-2.5 sm:px-3" aria-label="Appearance and Rates Settings" title="Appearance & Exchange Rates">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <span class="hidden sm:inline">Settings</span>
                 </button>
-                <button id="mobileOledBtn" data-oled-btn onclick="toggleOledMode()" class="sm:hidden btn-ghost h-9 px-2 text-[10px] font-bold" title="Midnight OLED Dark Surface">OLED</button>
                 <button id="themeBtn" onclick="toggleTheme()" class="btn-ghost flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 p-0 text-base" aria-label="Toggle Theme">🌙</button>
             </div>
         </div>
@@ -357,7 +344,10 @@
                             <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Daily Budget Left</span>
                             <div id="runwaySubtitle" class="text-[11px] font-medium mt-0.5" style="color: var(--text-dim);">Until end of month</div>
                         </div>
-                        <span id="statusBadge" class="px-2.5 py-1 rounded-full text-xs font-bold">On Track</span>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="openBudgetModal()" class="pill-btn text-[11px] px-2.5 py-1" style="border-color: var(--accent); color: var(--accent);">Edit Budget</button>
+                            <span id="statusBadge" class="px-2.5 py-1 rounded-full text-xs font-bold">On Track</span>
+                        </div>
                     </div>
 
                     <div class="flex items-baseline gap-2 my-2">
@@ -402,15 +392,13 @@
                 <div id="recentTopUpsBox" class="mt-3 pt-3 border-t space-y-1.5 text-xs" style="border-color: var(--border);"></div>
             </section>
 
-            <!-- BENTO ROW 1, COL 3: Desktop New Deployment Slot -->
+            <!-- BENTO ROW 1, COL 3: Desktop Add Expense Slot -->
             <div id="desktopDeploySlot" class="hidden lg:block lg:col-span-4"></div>
 
-            <!-- BENTO ROW 2, LEFT (5 cols): Budget & Target Date + Live Basket + Recurring Bills -->
+            <!-- BENTO ROW 2, LEFT (5 cols): Live Basket + Recurring Bills -->
             <div class="sm:col-span-2 lg:col-span-5 space-y-6">
-                <div id="desktopBudgetSlot" class="hidden lg:block"></div>
-
-                <!-- Live Basket -->
-                <section class="glass-card p-6">
+                <!-- Live Basket (shown only when items are staged) -->
+                <section id="basketCard" class="hidden glass-card p-6">
                     <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
                         <div>
                             <h2 id="basketHeader" class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Live Basket (0)</h2>
@@ -463,12 +451,12 @@
                 </div>
             </section>
 
-            <!-- BENTO ROW 3: Operation History (8 cols) + Data, Backups & Archives (4 cols) -->
+            <!-- BENTO ROW 3: Transactions (8 cols) + Data, Backups & Archives (4 cols) -->
             <div id="desktopHistorySlot" class="hidden lg:block lg:col-span-8">
                 <section id="historySection" class="glass-card p-6">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                         <div>
-                            <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Operation History</h2>
+                            <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Transactions</h2>
                             <p id="historySummary" class="text-xs mt-0.5" style="color: var(--text-dim);">0 recorded transactions</p>
                         </div>
                         <div class="flex items-center gap-2">
@@ -476,11 +464,18 @@
                         </div>
                     </div>
 
-                    <!-- Ledger Type Toggle (All / Expenses / Top-Ups) -->
-                    <div id="ledgerTypePills" class="flex items-center gap-1.5 overflow-x-auto pb-2 mb-2 custom-scroll"></div>
-
-                    <!-- Date Range Filter Pills -->
-                    <div id="dateFilterPills" class="flex items-center gap-1.5 overflow-x-auto pb-2 mb-2 custom-scroll"></div>
+                    <!-- Filter Row: Entry Type + Date Range -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2">
+                        <div id="ledgerTypePills" class="flex items-center gap-1.5 overflow-x-auto custom-scroll"></div>
+                        <select id="dateFilterSelect" class="field-input w-auto py-1.5 px-3 text-xs font-semibold" onchange="setDateFilter(this.value)" aria-label="Date range filter">
+                            <option value="all">All Dates</option>
+                            <option value="today">Today</option>
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                            <option value="lastMonth">Last Month</option>
+                            <option value="custom">Custom Range</option>
+                        </select>
+                    </div>
                     <div id="customDateRange" class="hidden grid grid-cols-2 gap-2 mb-3">
                         <div>
                             <label for="filterDateFrom" class="block text-[10px] font-semibold uppercase mb-1" style="color: var(--text-dim);">From</label>
@@ -527,7 +522,7 @@
 
         <!-- MOBILE BOTTOM-DOCK TAB PANELS (< 1024px) -->
         <div id="mobileTabPanels" class="lg:hidden space-y-5">
-            <!-- Mobile Tab: Deploy & Budget -->
+            <!-- Mobile Tab: Add Expense -->
             <div id="mobileTabDeploy" class="hidden space-y-4">
                 <div class="p-3.5 rounded-2xl border flex items-center justify-between" style="border-color: var(--border); background: var(--card);">
                     <span class="text-xs font-semibold" style="color: var(--text-dim);">Daily Budget Left</span>
@@ -538,7 +533,7 @@
                     <section id="deploySection" class="glass-card p-6 h-full flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-4">
-                                <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">New Deployment</h2>
+                                <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Add Expense</h2>
                                 <span id="rateHint" class="text-[11px] font-medium" style="color: var(--text-dim);">1 USD = MK 1,730</span>
                             </div>
 
@@ -619,8 +614,11 @@
                                 </div>
 
                                 <div class="flex gap-2">
-                                    <button onclick="addToBasket()" class="btn-accent flex-1 min-w-0 uppercase tracking-wider text-sm truncate">
-                                        + Add to Basket
+                                    <button onclick="saveExpenseDirect()" class="btn-accent flex-1 min-w-0 uppercase tracking-wider text-sm truncate">
+                                        Save Expense
+                                    </button>
+                                    <button onclick="addToBasket()" class="btn-ghost shrink-0 text-xs px-3" title="Stage in Live Basket to review before confirming">
+                                        + Basket
                                     </button>
                                     <button onclick="saveCurrentAsPreset()" class="btn-ghost shrink-0 text-xs px-3" title="Save current inputs as a quick preset">
                                         Save Preset
@@ -639,7 +637,7 @@
                     </section>
                 </div>
 
-                <div class="glass-card p-4 flex items-center justify-between gap-3">
+                <div id="mobileBasketNotice" class="hidden glass-card p-4 flex items-center justify-between gap-3">
                     <div>
                         <div id="drawerBasketCount" class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Live Basket (0)</div>
                         <div id="drawerBasketTotal" class="text-lg font-extrabold tabular-nums" style="color: var(--accent);">MK 0</div>
@@ -647,46 +645,6 @@
                     <button id="drawerPayBtn" onclick="checkout()" class="hidden btn-accent px-4 py-2.5 text-xs uppercase tracking-wider">
                         Confirm Purchase
                     </button>
-                </div>
-
-                <div id="mobileBudgetSlot">
-                    <section id="budgetSection" class="glass-card p-6 space-y-4">
-                        <div class="flex items-center justify-between">
-                            <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Budget &amp; Target Date</h2>
-                            <span id="goalSavedHint" class="text-[11px] font-semibold" style="color: var(--accent);">Auto-saved</span>
-                        </div>
-
-                        <div>
-                            <label for="monthlyGoal" class="block text-[11px] font-semibold mb-1" style="color: var(--text-dim);">Available Budget (MK)</label>
-                            <input type="number" id="monthlyGoal" min="0" step="100" class="field-input tabular-nums font-bold text-lg" value="200000" oninput="handleGoalChange()">
-                            <div class="flex flex-wrap gap-1.5 mt-2">
-                                <button onclick="setQuickGoal(10000)" class="pill-btn">10k</button>
-                                <button onclick="setQuickGoal(50000)" class="pill-btn">50k</button>
-                                <button onclick="setQuickGoal(150000)" class="pill-btn">150k</button>
-                                <button onclick="setQuickGoal(200000)" class="pill-btn">200k</button>
-                                <button onclick="setQuickGoal(350000)" class="pill-btn">350k</button>
-                                <button onclick="setQuickGoal(500000)" class="pill-btn">500k</button>
-                            </div>
-                        </div>
-
-                        <div class="pt-3 border-t" style="border-color: var(--border);">
-                            <label for="targetDate" class="block text-[11px] font-semibold mb-1" style="color: var(--text-dim);">Use Until Date</label>
-                            <input type="date" id="targetDate" class="field-input text-sm font-semibold" onchange="handleTargetDateChange()">
-                            <div class="flex flex-wrap gap-1.5 mt-2">
-                                <button onclick="setQuickDays(7)" class="pill-btn">+7 Days</button>
-                                <button onclick="setQuickDays(14)" class="pill-btn">+14 Days</button>
-                                <button onclick="setTargetEndOfMonth()" class="pill-btn">End of Month</button>
-                            </div>
-                        </div>
-
-                        <div class="pt-3 border-t flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border);">
-                            <span class="text-[11px] font-semibold" style="color: var(--text-dim);">Count Spend From</span>
-                            <div class="flex gap-1.5 shrink-0">
-                                <button id="modeMonthBtn" onclick="setBudgetMode('month')" class="pill-btn active text-[11px] px-2.5 py-1.5">1st of Month</button>
-                                <button id="modeTodayBtn" onclick="setBudgetMode('today')" class="pill-btn text-[11px] px-2.5 py-1.5">From Today</button>
-                            </div>
-                        </div>
-                    </section>
                 </div>
             </div>
 
@@ -717,7 +675,7 @@
                 </div>
             </div>
 
-            <!-- Mobile Tab: Operation History -->
+            <!-- Mobile Tab: Activity -->
             <div id="mobileTabHistory" class="hidden space-y-4">
                 <div id="mobileHistorySlot"></div>
             </div>
@@ -761,7 +719,7 @@
             </button>
             <button id="dockBtnDeploy" onclick="switchMobileTab('deploy')" class="dock-tab-btn">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
-                <span>Deploy</span>
+                <span>Add</span>
             </button>
             <button id="dockBtnTrend" onclick="switchMobileTab('trend')" class="dock-tab-btn">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
@@ -769,7 +727,7 @@
             </button>
             <button id="dockBtnHistory" onclick="switchMobileTab('history')" class="dock-tab-btn">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                <span>History</span>
+                <span>Activity</span>
             </button>
             <button id="dockBtnData" onclick="switchMobileTab('data')" class="dock-tab-btn">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 5.625c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125"/></svg>
@@ -778,34 +736,116 @@
         </div>
     </nav>
 
-    <!-- Exchange Rates Modal -->
-    <div id="ratesModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <!-- Budget & Target Date Modal -->
+    <div id="budgetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
         <div class="glass-card w-full max-w-md max-h-[90vh] overflow-y-auto custom-scroll p-6 space-y-4">
             <div class="flex items-center justify-between">
-                <h3 class="text-base font-bold">Exchange Rates (to MK)</h3>
-                <button onclick="closeRatesModal()" class="text-sm font-bold px-2 py-1" style="color: var(--text-dim);">✕</button>
+                <div>
+                    <h3 class="text-base font-bold">Budget &amp; Target Date</h3>
+                    <span id="goalSavedHint" class="text-[11px] font-semibold" style="color: var(--accent);">Auto-saved</span>
+                </div>
+                <button onclick="closeBudgetModal()" class="text-sm font-bold px-2 py-1" style="color: var(--text-dim);">✕</button>
             </div>
-            <div class="grid grid-cols-2 gap-3">
+            <section id="budgetSection" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-semibold mb-1" style="color: var(--text-dim);">1 USD = MK</label>
-                    <input type="number" id="rateUSD" class="field-input tabular-nums">
+                    <label for="monthlyGoal" class="block text-[11px] font-semibold mb-1" style="color: var(--text-dim);">Available Budget (MK)</label>
+                    <input type="number" id="monthlyGoal" min="0" step="100" class="field-input tabular-nums font-bold text-lg" value="200000" oninput="handleGoalChange()">
+                    <div class="flex flex-wrap gap-1.5 mt-2">
+                        <button onclick="setQuickGoal(10000)" class="pill-btn">10k</button>
+                        <button onclick="setQuickGoal(50000)" class="pill-btn">50k</button>
+                        <button onclick="setQuickGoal(150000)" class="pill-btn">150k</button>
+                        <button onclick="setQuickGoal(200000)" class="pill-btn">200k</button>
+                        <button onclick="setQuickGoal(350000)" class="pill-btn">350k</button>
+                        <button onclick="setQuickGoal(500000)" class="pill-btn">500k</button>
+                    </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-semibold mb-1" style="color: var(--text-dim);">1 ZAR = MK</label>
-                    <input type="number" id="rateZAR" class="field-input tabular-nums">
+                <div class="pt-3 border-t" style="border-color: var(--border);">
+                    <label for="targetDate" class="block text-[11px] font-semibold mb-1" style="color: var(--text-dim);">Use Until Date</label>
+                    <input type="date" id="targetDate" class="field-input text-sm font-semibold" onchange="handleTargetDateChange()">
+                    <div class="flex flex-wrap gap-1.5 mt-2">
+                        <button onclick="setQuickDays(7)" class="pill-btn">+7 Days</button>
+                        <button onclick="setQuickDays(14)" class="pill-btn">+14 Days</button>
+                        <button onclick="setTargetEndOfMonth()" class="pill-btn">End of Month</button>
+                    </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-semibold mb-1" style="color: var(--text-dim);">1 EUR = MK</label>
-                    <input type="number" id="rateEUR" class="field-input tabular-nums">
+                <div class="pt-3 border-t flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border);">
+                    <span class="text-[11px] font-semibold" style="color: var(--text-dim);">Count Spend From</span>
+                    <div class="flex gap-1.5 shrink-0">
+                        <button id="modeMonthBtn" onclick="setBudgetMode('month')" class="pill-btn active text-[11px] px-2.5 py-1.5">1st of Month</button>
+                        <button id="modeTodayBtn" onclick="setBudgetMode('today')" class="pill-btn text-[11px] px-2.5 py-1.5">From Today</button>
+                    </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-semibold mb-1" style="color: var(--text-dim);">1 GBP = MK</label>
-                    <input type="number" id="rateGBP" class="field-input tabular-nums">
+            </section>
+            <div class="flex justify-end pt-2">
+                <button onclick="closeBudgetModal()" class="btn-accent px-5 py-2.5 text-sm">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal (Appearance + Exchange Rates) -->
+    <div id="settingsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="glass-card w-full max-w-md max-h-[90vh] overflow-y-auto custom-scroll p-6 space-y-5">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold">Appearance &amp; Rates</h3>
+                <button onclick="closeSettingsModal()" class="text-sm font-bold px-2 py-1" style="color: var(--text-dim);">✕</button>
+            </div>
+
+            <div class="space-y-3 pb-4 border-b" style="border-color: var(--border);">
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Accent Color</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="setAccent('emerald')" data-accent-swatch="emerald" class="w-5 h-5 rounded-full transition-transform hover:scale-110" style="background:#059669;" aria-label="Emerald accent"></button>
+                        <button onclick="setAccent('indigo')" data-accent-swatch="indigo" class="w-5 h-5 rounded-full transition-transform hover:scale-110" style="background:#4f46e5;" aria-label="Indigo accent"></button>
+                        <button onclick="setAccent('cyan')" data-accent-swatch="cyan" class="w-5 h-5 rounded-full transition-transform hover:scale-110" style="background:#0891b2;" aria-label="Cyan accent"></button>
+                        <button onclick="setAccent('amber')" data-accent-swatch="amber" class="w-5 h-5 rounded-full transition-transform hover:scale-110" style="background:#d97706;" aria-label="Amber accent"></button>
+                        <button onclick="setAccent('rose')" data-accent-swatch="rose" class="w-5 h-5 rounded-full transition-transform hover:scale-110" style="background:#e11d48;" aria-label="Rose accent"></button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Surface Tone</div>
+                        <div class="text-[11px]" style="color: var(--text-dim);">Cool or Warm (Light &amp; Dark)</div>
+                    </div>
+                    <div class="flex items-center gap-1 p-1 rounded-xl border" style="border-color: var(--border); background: var(--card-subtle);">
+                        <button onclick="setSurfaceTone('cool')" data-surface-btn="cool" class="px-2.5 py-1 rounded-lg text-xs font-bold transition-colors" style="color: var(--text-dim);">Cool</button>
+                        <button onclick="setSurfaceTone('warm')" data-surface-btn="warm" class="px-2.5 py-1 rounded-lg text-xs font-bold transition-colors" style="color: var(--text-dim);">Warm</button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Midnight OLED</div>
+                        <div class="text-[11px]" style="color: var(--text-dim);">Pure black background in Dark mode</div>
+                    </div>
+                    <button id="oledBtn" data-oled-btn onclick="toggleOledMode()" class="btn-ghost text-xs px-3 py-1.5">OLED</button>
                 </div>
             </div>
-            <div class="flex justify-end gap-2 pt-2">
-                <button onclick="closeRatesModal()" class="btn-ghost">Cancel</button>
-                <button onclick="saveRates()" class="btn-accent px-5 py-2.5 text-sm">Save Rates</button>
+
+            <div class="space-y-3">
+                <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Exchange Rates (to MK)</div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold mb-1" style="color: var(--text-dim);">1 USD = MK</label>
+                        <input type="number" id="rateUSD" class="field-input tabular-nums">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1" style="color: var(--text-dim);">1 ZAR = MK</label>
+                        <input type="number" id="rateZAR" class="field-input tabular-nums">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1" style="color: var(--text-dim);">1 EUR = MK</label>
+                        <input type="number" id="rateEUR" class="field-input tabular-nums">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold mb-1" style="color: var(--text-dim);">1 GBP = MK</label>
+                        <input type="number" id="rateGBP" class="field-input tabular-nums">
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button onclick="closeSettingsModal()" class="btn-ghost">Cancel</button>
+                    <button onclick="saveRates()" class="btn-accent px-5 py-2.5 text-sm">Save Rates</button>
+                </div>
             </div>
         </div>
     </div>
@@ -1240,7 +1280,7 @@
             // Enter key support in form & drawer
             ['amt', 'desc'].forEach(id => {
                 document.getElementById(id).addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter') addToBasket();
+                    if (e.key === 'Enter') saveExpenseDirect();
                 });
             });
             document.addEventListener('keydown', (e) => {
@@ -1254,7 +1294,8 @@
                     return;
                 }
                 if (e.key === 'Escape') {
-                    closeRatesModal();
+                    closeSettingsModal();
+                    closeBudgetModal();
                     closeWipeModal();
                     closeEditTxModal();
                     closeWalletsModal();
@@ -1275,7 +1316,6 @@
             window.addEventListener('orientationchange', handleViewportOrientationChange);
             window.addEventListener('resize', handleViewportOrientationChange);
 
-
             applyTheme();
             syncPrivacyIcon();
             if (appPin && appPin.length === 4) {
@@ -1293,7 +1333,7 @@
         // Service Worker Registration
         if ('serviceWorker' in navigator) {
             try {
-                navigator.serviceWorker.register('./sw.js?ver=34.0.0')
+                navigator.serviceWorker.register('./sw.js?ver=35.0.0')
                     .then((reg) => { reg.update(); })
                     .catch(() => {});
             } catch (e) {}
@@ -1611,6 +1651,68 @@
             }
         }
 
+        function saveExpenseDirect() {
+            const a = document.getElementById('amt');
+            const d = document.getElementById('desc');
+            const c = document.getElementById('category');
+            const w = document.getElementById('wallet');
+            const foreignAmtInput = document.getElementById('foreignAmt');
+            const isSplit = document.getElementById('splitModeToggle') && document.getElementById('splitModeToggle').checked;
+            const baseDesc = d.value.trim() || 'General Expense';
+            const now = Date.now();
+            const touchedCats = new Set();
+
+            if (isSplit) {
+                const amt1 = parseFloat(document.getElementById('splitAmt1').value);
+                const amt2 = parseFloat(document.getElementById('splitAmt2').value);
+                if (isNaN(amt1) || amt1 <= 0 || isNaN(amt2) || amt2 <= 0) {
+                    showToast('Enter valid MK amounts for both split parts');
+                    return;
+                }
+                const cat1 = c.value || 'Other';
+                const wal1 = (w && w.value) || 'Cash';
+                const cat2 = document.getElementById('splitCat2').value || 'Other';
+                const wal2 = document.getElementById('splitWallet2').value || 'Mobile Money';
+
+                entries.unshift({ id: now + Math.floor(Math.random() * 500), amt: amt1, desc: `${baseDesc} (Split 1/2)`, category: cat1, wallet: wal1, timestamp: now });
+                entries.unshift({ id: now + 500 + Math.floor(Math.random() * 500), amt: amt2, desc: `${baseDesc} (Split 2/2)`, category: cat2, wallet: wal2, timestamp: now });
+                if (walletBalances[wal1] !== undefined) walletBalances[wal1] = Math.max(0, Number(walletBalances[wal1] || 0) - amt1);
+                if (walletBalances[wal2] !== undefined) walletBalances[wal2] = Math.max(0, Number(walletBalances[wal2] || 0) - amt2);
+                touchedCats.add(cat1);
+                touchedCats.add(cat2);
+
+                a.value = '';
+                d.value = '';
+                foreignAmtInput.value = '';
+                document.getElementById('splitAmt1').value = '';
+                document.getElementById('splitAmt2').value = '';
+                document.getElementById('splitModeToggle').checked = false;
+                document.getElementById('splitFieldsBox').classList.add('hidden');
+            } else {
+                const val = parseFloat(a.value);
+                if (isNaN(val) || val <= 0) {
+                    showToast('Enter a valid amount in MK');
+                    a.focus();
+                    return;
+                }
+                const cat = c.value || 'Other';
+                const wal = (w && w.value) || 'Cash';
+                entries.unshift({ id: now + Math.floor(Math.random() * 1000), amt: val, desc: baseDesc, category: cat, wallet: wal, timestamp: now });
+                if (walletBalances[wal] !== undefined) walletBalances[wal] = Math.max(0, Number(walletBalances[wal] || 0) - val);
+                touchedCats.add(cat);
+
+                a.value = '';
+                d.value = '';
+                foreignAmtInput.value = '';
+            }
+
+            safeSet('commander_v4_ledger', JSON.stringify(entries));
+            safeSet('commander_v4_wallets', JSON.stringify(walletBalances));
+            updateUI();
+            const capAlert = getCapAlertMessage([...touchedCats]);
+            showToast(capAlert || `Saved ${baseDesc}`);
+        }
+
         function addToBasket() {
             const a = document.getElementById('amt');
             const d = document.getElementById('desc');
@@ -1787,19 +1889,10 @@
             updateUI();
         }
 
-        // Date Filter Pills
+        // Date Filter Dropdown
         function renderDateFilterPills() {
-            const el = document.getElementById('dateFilterPills');
-            if (!el) return;
-            const opts = [
-                { key: 'all', label: 'All Dates' },
-                { key: 'today', label: 'Today' },
-                { key: 'week', label: 'This Week' },
-                { key: 'month', label: 'This Month' },
-                { key: 'lastMonth', label: 'Last Month' },
-                { key: 'custom', label: 'Custom' }
-            ];
-            el.innerHTML = opts.map(o => `<button class="pill-btn ${activeDateFilter === o.key ? 'active' : ''}" onclick="setDateFilter('${o.key}')">${o.label}</button>`).join('');
+            const sel = document.getElementById('dateFilterSelect');
+            if (sel) sel.value = activeDateFilter;
             const customBox = document.getElementById('customDateRange');
             if (customBox) customBox.classList.toggle('hidden', activeDateFilter !== 'custom');
         }
@@ -2217,6 +2310,10 @@
             document.getElementById('basketTotal').innerText = formatMK(basketTotal);
             document.getElementById('basketHeader').innerText = `Live Basket (${basket.length})`;
             document.getElementById('payBtn').classList.toggle('hidden', basket.length === 0);
+            const basketCardEl = document.getElementById('basketCard');
+            if (basketCardEl) basketCardEl.classList.toggle('hidden', basket.length === 0);
+            const mobileBasketNotice = document.getElementById('mobileBasketNotice');
+            if (mobileBasketNotice) mobileBasketNotice.classList.toggle('hidden', basket.length === 0);
 
             document.getElementById('basketList').innerHTML = basket.map(i => {
                 const meta = CATEGORY_META[i.category] || CATEGORY_META.Other;
@@ -2248,8 +2345,8 @@
                                 <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md" style="background: ${wm.color}20; color: ${wm.color};">${wm.code}</span>
                                 <span class="text-[10px] truncate" style="color: var(--text-dim);">${wName === 'Mobile Money' ? 'Mobile' : wName}</span>
                             </div>
-                            <div class="text-xs font-extrabold tabular-nums truncate">${bal > 0 ? formatMK(bal) : formatMK(spentW)}</div>
-                            <div class="text-[10px] truncate" style="color: var(--text-dim);">${bal > 0 ? 'Balance' : 'Spent'}</div>
+                            <div class="text-xs font-extrabold tabular-nums truncate">${formatMK(bal)}</div>
+                            <div class="text-[10px] tabular-nums truncate" style="color: var(--text-dim);">Spent ${formatMK(spentW)}</div>
                         </div>
                     `;
                 }).join('');
@@ -2595,7 +2692,6 @@
                     }
                 }
             });
-
         }
 
         function loadSampleData() {
@@ -2614,17 +2710,28 @@
             showToast('Sample transactions loaded');
         }
 
-        function openRatesModal() {
+        function openBudgetModal() {
+            document.getElementById('budgetModal').classList.remove('hidden');
+        }
+
+        function closeBudgetModal() {
+            document.getElementById('budgetModal').classList.add('hidden');
+        }
+
+        function openSettingsModal() {
             document.getElementById('rateUSD').value = exchangeRates.USD;
             document.getElementById('rateZAR').value = exchangeRates.ZAR;
             document.getElementById('rateEUR').value = exchangeRates.EUR;
             document.getElementById('rateGBP').value = exchangeRates.GBP;
-            document.getElementById('ratesModal').classList.remove('hidden');
+            document.getElementById('settingsModal').classList.remove('hidden');
         }
 
-        function closeRatesModal() {
-            document.getElementById('ratesModal').classList.add('hidden');
+        function closeSettingsModal() {
+            document.getElementById('settingsModal').classList.add('hidden');
         }
+
+        function openRatesModal() { openSettingsModal(); }
+        function closeRatesModal() { closeSettingsModal(); }
 
         function saveRates() {
             exchangeRates.USD = parseFloat(document.getElementById('rateUSD').value) || DEFAULT_RATES.USD;
@@ -2633,7 +2740,7 @@
             exchangeRates.GBP = parseFloat(document.getElementById('rateGBP').value) || DEFAULT_RATES.GBP;
             safeSet('commander_v4_rates', JSON.stringify(exchangeRates));
             convertCurrency();
-            closeRatesModal();
+            closeSettingsModal();
             showToast('Exchange rates updated');
         }
 
@@ -2734,19 +2841,16 @@
         function syncResponsiveLayout() {
             const isDesktop = window.innerWidth >= 1024;
             const deployEl = document.getElementById('deploySection');
-            const budgetEl = document.getElementById('budgetSection');
             const trendEl = document.getElementById('trendCard');
             const historyEl = document.getElementById('historySection');
             const dataEl = document.getElementById('dataSection');
 
             const targetDeploy = document.getElementById(isDesktop ? 'desktopDeploySlot' : 'mobileDeploySlot');
-            const targetBudget = document.getElementById(isDesktop ? 'desktopBudgetSlot' : 'mobileBudgetSlot');
             const targetTrend = document.getElementById(isDesktop ? 'desktopTrendSlot' : 'mobileTrendSlot');
             const targetHistory = document.getElementById(isDesktop ? 'desktopHistorySlot' : 'mobileHistorySlot');
             const targetData = document.getElementById(isDesktop ? 'desktopDataSlot' : 'mobileDataSlot');
 
             if (deployEl && targetDeploy && deployEl.parentElement !== targetDeploy) targetDeploy.appendChild(deployEl);
-            if (budgetEl && targetBudget && budgetEl.parentElement !== targetBudget) targetBudget.appendChild(budgetEl);
             if (trendEl && targetTrend && trendEl.parentElement !== targetTrend) targetTrend.appendChild(trendEl);
             if (historyEl && targetHistory && historyEl.parentElement !== targetHistory) targetHistory.appendChild(historyEl);
             if (dataEl && targetData && dataEl.parentElement !== targetData) targetData.appendChild(dataEl);
@@ -2836,4 +2940,4 @@
         }
     </script>
 </body>
-                        </html>
+</html>
