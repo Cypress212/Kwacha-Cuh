@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.cypress212.twa",
+        "sha256_cert_fingerprints": ["4F:7F:B7:A8:22:58:85:2C:17:E0:51:7F:9C:44:FB:3F:E3:8F:B1:1C:6F:87:CC:65:26:54:02:F0:9C:8B:A1:14"]
+      }
+    }]
