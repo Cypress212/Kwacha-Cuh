@@ -314,8 +314,9 @@
             </div>
 
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <button id="installBtn" class="hidden px-3 py-2 rounded-xl text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 transition" onclick="triggerAppInstallation()">
-                    Install App
+                <button id="installBtn" class="btn-ghost h-9 sm:h-10 px-2.5 sm:px-3 text-xs font-bold" style="border-color: var(--accent); color: var(--accent);" onclick="triggerAppInstallation()" title="Install Kwacha Cuban on PC or Mobile">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                    <span class="hidden sm:inline">Install App</span>
                 </button>
                 <button id="privacyBtn" onclick="togglePrivacyMode()" class="btn-ghost flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 p-0" aria-label="Toggle Privacy Mode" title="Hide / Show Balances">
                     <svg id="privacyEyeIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
@@ -335,7 +336,7 @@
     <!-- Main Dashboard (Desktop Bento Command Grid + Mobile Home Tab) -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 lg:pb-10">
         <!-- Quick Start Empty-State Banner (shown when 0 transactions) -->
-        <section id="quickStartBanner" class="hidden glass-card p-4 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="border-left: 4px solid var(--accent);">
+        <section id="quickStartBanner" class="hidden glass-card p-4 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 select-none" style="border-left: 4px solid var(--accent); touch-action: pan-y; transition: transform 0.22s ease, opacity 0.22s ease;">
             <div class="min-w-0">
                 <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent);">Quick Start</div>
                 <p class="text-xs sm:text-sm font-medium mt-0.5" style="color: var(--text-main);">Set your monthly budget and wallet balances, or load sample transactions to explore the dashboard.</p>
@@ -881,7 +882,10 @@
                     </div>
                 </div>
                 <div class="flex items-center justify-between gap-2 pt-2">
-                    <button type="button" onclick="closeSettingsModal(); openAboutModal();" class="text-xs font-semibold hover:underline" style="color: var(--accent);">About &amp; Policy</button>
+                    <div class="flex items-center gap-3">
+                        <button type="button" onclick="closeSettingsModal(); openAboutModal();" class="text-xs font-semibold hover:underline" style="color: var(--accent);">About &amp; Policy</button>
+                        <button type="button" id="settingsWebLink" onclick="openWebVersion()" class="text-xs font-semibold hover:underline" style="color: var(--text-dim);">Web App &nearr;</button>
+                    </div>
                     <div class="flex items-center gap-2">
                         <button onclick="closeSettingsModal()" class="btn-ghost">Cancel</button>
                         <button onclick="saveRates()" class="btn-accent px-5 py-2.5 text-sm">Save Rates</button>
@@ -917,6 +921,10 @@
                     <span style="color: var(--text-dim);">Phone / WhatsApp</span>
                     <a href="tel:+265994026866" class="font-semibold tabular-nums hover:underline" style="color: var(--accent);">265994026866</a>
                 </div>
+                <div class="flex items-center justify-between gap-2 text-xs pt-1 border-t" style="border-color: var(--border);">
+                    <span style="color: var(--text-dim);">Web Version</span>
+                    <button type="button" id="webVersionLink" onclick="openWebVersion()" class="font-semibold hover:underline" style="color: var(--accent);">Open in Browser &nearr;</button>
+                </div>
             </div>
 
             <div class="space-y-2.5 text-xs leading-relaxed" style="color: var(--text-dim);">
@@ -929,6 +937,34 @@
 
             <div class="flex justify-end pt-2">
                 <button onclick="closeAboutModal()" class="btn-accent px-5 py-2.5 text-sm">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Install App Guide Modal (PC & Mobile fallback) -->
+    <div id="installHelpModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="glass-card w-full max-w-md max-h-[90vh] overflow-y-auto custom-scroll p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold">Install Kwacha Cuban</h3>
+                <button onclick="closeInstallHelpModal()" class="text-sm font-bold px-2 py-1" style="color: var(--text-dim);">✕</button>
+            </div>
+            <p class="text-xs leading-relaxed" style="color: var(--text-dim);">Install Kwacha Cuban as a standalone app on your PC or phone for offline access:</p>
+            <div class="space-y-2.5 text-xs">
+                <div class="p-3 rounded-xl border space-y-1" style="border-color: var(--border); background: var(--card-subtle);">
+                    <div class="font-bold">PC (Chrome / Edge)</div>
+                    <p style="color: var(--text-dim);">Click the <strong>Install</strong> icon in the browser address bar, or open menu (<strong>⋮</strong>) &rarr; <strong>Save and share</strong> &rarr; <strong>Install Kwacha Cuban</strong>.</p>
+                </div>
+                <div class="p-3 rounded-xl border space-y-1" style="border-color: var(--border); background: var(--card-subtle);">
+                    <div class="font-bold">Android (Chrome / Edge)</div>
+                    <p style="color: var(--text-dim);">Tap the browser menu (<strong>⋮</strong>) &rarr; <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
+                </div>
+                <div class="p-3 rounded-xl border space-y-1" style="border-color: var(--border); background: var(--card-subtle);">
+                    <div class="font-bold">iPhone / iPad (Safari)</div>
+                    <p style="color: var(--text-dim);">Tap the <strong>Share</strong> button at the bottom of Safari &rarr; <strong>Add to Home Screen</strong>.</p>
+                </div>
+            </div>
+            <div class="flex justify-end pt-2">
+                <button onclick="closeInstallHelpModal()" class="btn-accent px-5 py-2.5 text-sm">Got It</button>
             </div>
         </div>
     </div>
@@ -1388,6 +1424,8 @@
                     closeTopUpModal();
                     closeCapsModal();
                     closePinModal();
+                    closeInstallHelpModal();
+                    closeAboutModal();
                 }
             });
             switchMobileTab(activeMobileTab, true);
@@ -1419,29 +1457,174 @@
         // Service Worker Registration
         if ('serviceWorker' in navigator) {
             try {
-                navigator.serviceWorker.register('./sw.js?ver=39.0.0')
+                navigator.serviceWorker.register('./sw.js?ver=42.0.0')
                     .then((reg) => { reg.update(); })
                     .catch(() => {});
             } catch (e) {}
         }
 
+        function isAppStandalone() {
+            return window.matchMedia('(display-mode: standalone)').matches ||
+                window.matchMedia('(display-mode: minimal-ui)').matches ||
+                window.navigator.standalone === true;
+        }
+
+        async function syncInstallButtonVisibility() {
+            const uiInstallButton = document.getElementById('installBtn');
+            if (!uiInstallButton) return;
+            if (isAppStandalone() || safeGet('commander_v4_installed', '0') === '1') {
+                uiInstallButton.classList.add('hidden');
+                return;
+            }
+            if ('getInstalledRelatedApps' in navigator) {
+                try {
+                    const related = await navigator.getInstalledRelatedApps();
+                    if (Array.isArray(related) && related.length > 0) {
+                        safeSet('commander_v4_installed', '1');
+                        uiInstallButton.classList.add('hidden');
+                        return;
+                    }
+                } catch (e) {}
+            }
+            uiInstallButton.classList.remove('hidden');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            syncInstallButtonVisibility();
+            initQuickStartSwipe();
+            [
+                'budgetModal', 'settingsModal', 'aboutModal', 'installHelpModal',
+                'wipeModal', 'editTxModal', 'walletsModal', 'billModal',
+                'topUpModal', 'capsModal', 'pinModal'
+            ].forEach((id) => {
+                const modalEl = document.getElementById(id);
+                if (!modalEl) return;
+                modalEl.addEventListener('click', (e) => {
+                    if (e.target === modalEl) modalEl.classList.add('hidden');
+                });
+            });
+
+        });
+
         window.addEventListener('beforeinstallprompt', (event) => {
             event.preventDefault();
             systemInstallationPrompt = event;
-            const uiInstallButton = document.getElementById('installBtn');
-            if (uiInstallButton) uiInstallButton.classList.remove('hidden');
+            safeSet('commander_v4_installed', '0');
+            syncInstallButtonVisibility();
         });
 
+        function openWebVersion() {
+            if (window.location.protocol.startsWith('http')) {
+                const webUrl = window.location.origin + window.location.pathname;
+                window.open(webUrl, '_blank', 'noopener,noreferrer');
+            } else {
+                showToast('Web version opens once hosted on HTTPS / GitHub Pages');
+            }
+        }
+
+        function closeInstallHelpModal() {
+            const m = document.getElementById('installHelpModal');
+            if (m) m.classList.add('hidden');
+        }
+
         function triggerAppInstallation() {
-            if (!systemInstallationPrompt) return;
-            systemInstallationPrompt.prompt();
-            systemInstallationPrompt.userChoice.then(() => {
-                systemInstallationPrompt = null;
-                document.getElementById('installBtn').classList.add('hidden');
+            if (systemInstallationPrompt) {
+                systemInstallationPrompt.prompt();
+                systemInstallationPrompt.userChoice.then((choice) => {
+                    if (choice && choice.outcome === 'accepted') {
+                        safeSet('commander_v4_installed', '1');
+                        document.getElementById('installBtn').classList.add('hidden');
+                    }
+                    systemInstallationPrompt = null;
+                }).catch(() => {});
+                return;
+            }
+            const m = document.getElementById('installHelpModal');
+            if (m) m.classList.remove('hidden');
+        }
+
+        function initQuickStartSwipe() {
+            const banner = document.getElementById('quickStartBanner');
+            if (!banner) return;
+            let startX = 0;
+            let startY = 0;
+            let currentDX = 0;
+            let tracking = false;
+            let horizontalLock = false;
+
+            const onStart = (x, y) => {
+                startX = x;
+                startY = y;
+                currentDX = 0;
+                tracking = true;
+                horizontalLock = false;
+            };
+
+            const onMove = (x, y, ev) => {
+                if (!tracking) return;
+                const dx = x - startX;
+                const dy = y - startY;
+                if (!horizontalLock) {
+                    if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+                        horizontalLock = true;
+                        banner.style.transition = 'none';
+                    } else if (Math.abs(dy) > 12) {
+                        tracking = false;
+                        return;
+                    } else {
+                        return;
+                    }
+                }
+                if (ev && ev.cancelable) ev.preventDefault();
+                currentDX = dx;
+                banner.style.transform = `translateX(${dx}px)`;
+                banner.style.opacity = String(Math.max(0.2, 1 - Math.abs(dx) / 240));
+            };
+
+            const onEnd = () => {
+                if (!tracking) return;
+                tracking = false;
+                banner.style.transition = 'transform 0.22s ease, opacity 0.22s ease';
+                if (horizontalLock && Math.abs(currentDX) > 85) {
+                    const dir = currentDX > 0 ? 1 : -1;
+                    banner.style.transform = `translateX(${dir * 120}%)`;
+                    banner.style.opacity = '0';
+                    setTimeout(() => {
+                        dismissQuickStart();
+                        banner.style.transform = '';
+                        banner.style.opacity = '';
+                    }, 220);
+                } else {
+                    banner.style.transform = 'translateX(0)';
+                    banner.style.opacity = '1';
+                }
+                horizontalLock = false;
+                currentDX = 0;
+            };
+
+            banner.addEventListener('touchstart', (e) => {
+                if (e.touches && e.touches[0]) onStart(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+            banner.addEventListener('touchmove', (e) => {
+                if (e.touches && e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY, e);
+            }, { passive: false });
+            banner.addEventListener('touchend', onEnd);
+            banner.addEventListener('touchcancel', onEnd);
+
+            banner.addEventListener('mousedown', (e) => {
+                if (e.button !== 0 || e.target.closest('button')) return;
+                onStart(e.clientX, e.clientY);
+            });
+            window.addEventListener('mousemove', (e) => {
+                if (tracking) onMove(e.clientX, e.clientY, e);
+            });
+            window.addEventListener('mouseup', () => {
+                if (tracking) onEnd();
             });
         }
 
         window.addEventListener('appinstalled', () => {
+            safeSet('commander_v4_installed', '1');
             document.getElementById('installBtn').classList.add('hidden');
             systemInstallationPrompt = null;
         });
