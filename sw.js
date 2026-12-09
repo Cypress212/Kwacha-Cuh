@@ -1,8 +1,9 @@
-const CACHE_NAME = 'commander-cache-v53';
+const CACHE_NAME = 'kwacha-cuban-cache-v54';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
+  './privacy.html',
   './icon-192.png',
   './icon-512.png'
 ];
@@ -51,7 +52,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((cacheNames) => {
       return Promise.all(
         cacheNames.map((cache) => {
-          if (cache !== CACHE_NAME) {
+          if ((cache.startsWith('kwacha-cuban-cache-') || cache.startsWith('commander-cache-')) && cache !== CACHE_NAME) {
             return caches.delete(cache);
           }
         })
@@ -98,6 +99,11 @@ self.addEventListener('fetch', (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html')))
+      .catch(() => {
+        if (event.request.mode === 'navigate') {
+          return caches.match('./index.html');
+        }
+        return caches.match(event.request).then((cached) => cached || caches.match('./index.html'));
+      })
   );
 });

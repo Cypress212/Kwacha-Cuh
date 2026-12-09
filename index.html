@@ -317,7 +317,7 @@
     <!-- Branded Splash Screen -->
     <div id="appSplash" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 transition-opacity duration-300" style="background: var(--bg);">
         <div class="flex flex-col items-center gap-4 text-center">
-            <img src="./icon-192.png?v=53" alt="Kwacha Cuban" class="w-20 h-20 object-contain drop-shadow-md">
+            <img src="./icon-192.png?v=54" alt="Kwacha Cuban" class="w-20 h-20 object-contain drop-shadow-md">
             <div>
                 <div class="text-xl font-extrabold tracking-tight" style="color: var(--text-main);">Kwacha <span style="color: var(--accent);">Cuban</span></div>
                 <div class="text-xs font-medium mt-1" style="color: var(--text-dim);">Personal Budget &amp; Wallet Tracker</div>
@@ -958,8 +958,8 @@
 
             <div class="space-y-2.5 text-xs leading-relaxed" style="color: var(--text-dim);">
                 <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-main);">Privacy &amp; Data Policy</div>
-                <p><strong style="color: var(--text-main);">Local-Only Storage:</strong> All budgets, transactions, wallets, recurring bills, and PIN settings stay on your device in local browser storage. Nothing is sent to external servers.</p>
-                <p><strong style="color: var(--text-main);">Your Backups:</strong> You can export your records anytime as CSV or JSON. Clearing browser data removes local entries unless you keep a JSON backup.</p>
+                <p><strong style="color: var(--text-main);">Local-Only Storage:</strong> All budgets, transactions, wallets, recurring bills, and PIN settings stay on your device in local browser storage. PINs are protected with salted PBKDF2-SHA-256 hashing. Nothing is sent to external servers.</p>
+                <p><strong style="color: var(--text-main);">Your Backups:</strong> Export your full app state (wallets, bills, caps, presets, rates, and ledger) anytime as JSON or export transactions as CSV. Clearing browser data removes local entries unless you keep a JSON backup.</p>
                 <p><strong style="color: var(--text-main);">No Tracking or Ads:</strong> Kwacha Cuban does not collect analytics, track your activity, or share your financial data with third parties.</p>
                 <p><strong style="color: var(--text-main);">Disclaimer:</strong> Daily budget figures and exchange rate conversions are estimates for personal planning only.</p>
             </div>
@@ -1360,8 +1360,37 @@
         function safeSet(key, value) {
             try {
                 localStorage.setItem(key, value);
-            } catch (e) { /* ignore in restricted contexts */ }
+                return true;
+            } catch (e) {
+                if (typeof showToast === 'function' && document.getElementById('toast')) {
+                    showToast('Storage error: could not save data locally');
+                }
+                return false;
+            }
         }
+
+        const BACKUP_STORAGE_KEYS = [
+            'commander_v4_ledger',
+            'commander_v4_archives',
+            'commander_v4_rates',
+            'commander_v4_wallets',
+            'commander_v4_presets',
+            'commander_v4_bills',
+            'commander_v4_income',
+            'commander_v4_transfers',
+            'commander_v4_caps',
+            'commander_v4_goal',
+            'commander_v4_target_date',
+            'commander_v4_mode',
+            'commander_v4_anchor',
+            'commander_v4_privacy',
+            'commander_theme',
+            'commander_v4_surface',
+            'commander_v4_oled',
+            'commander_v4_accent',
+            'commander_v4_mobile_tab',
+            'commander_last_month'
+        ];
 
         const DEFAULT_RATES = { USD: 1730, ZAR: 95, EUR: 1870, GBP: 2190 };
         const CATEGORY_META = {
@@ -1407,8 +1436,23 @@
         let activeDateFilter = 'all'; // 'all' | 'today' | 'week' | 'month' | 'lastMonth' | 'custom'
         let activeLedgerType = 'all'; // 'all' | 'expenses' | 'income'
         let privacyMode = safeGet('commander_v4_privacy', '0') === '1';
-        let appPin = safeGet('commander_v4_pin', '');
+        let legacyAppPin = safeGet('commander_v4_pin', '');
+        let appPinHash = null;
+        try {
+            const parsedHash = JSON.parse(safeGet('commander_v5_pin_hash', 'null'));
+            if (parsedHash && parsedHash.salt && parsedHash.hash) appPinHash = parsedHash;
+        } catch (e) { appPinHash = null; }
         let pinEntryBuffer = '';
+        let pinFailedAttempts = 0;
+        let pinLockoutUntil = 0;
+        try {
+            const lockoutState = JSON.parse(safeGet('commander_v5_pin_lockout', 'null'));
+            if (lockoutState && typeof lockoutState === 'object') {
+                pinFailedAttempts = Number(lockoutState.attempts) || 0;
+                pinLockoutUntil = Number(lockoutState.until) || 0;
+            }
+        } catch (e) {}
+        let pinLockoutTimer = null;
         let managePresetsMode = false;
         let budgetMode = safeGet('commander_v4_mode', 'month'); // 'month' | 'today'
         let periodAnchorTs = parseInt(safeGet('commander_v4_anchor', '0'), 10) || 0;
@@ -1528,8 +1572,9 @@
 
             applyTheme();
             syncPrivacyIcon();
-            if (appPin && appPin.length === 4) {
+            if (hasPinConfigured()) {
                 showPinLockOverlay();
+                migrateLegacyPinIfNeeded();
             }
             checkMonthlyRollover();
             renderLedgerTypePills();
@@ -1553,7 +1598,7 @@
         // Service Worker Registration
         if ('serviceWorker' in navigator) {
             try {
-                navigator.serviceWorker.register('./sw.js?ver=53.0.0')
+                navigator.serviceWorker.register('./sw.js?ver=54.0.0')
                     .then((reg) => { reg.update(); })
                     .catch(() => {});
             } catch (e) {}
@@ -1787,17 +1832,135 @@
             });
         }
 
-        function pressPinDigit(d) {
+        const PIN_PBKDF2_ITERATIONS = 210000;
+
+        function hasPinConfigured() {
+            return Boolean((appPinHash && appPinHash.salt && appPinHash.hash) || (legacyAppPin && legacyAppPin.length === 4));
+        }
+
+        function bytesToHex(bytes) {
+            return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function hexToBytes(hex) {
+            const out = new Uint8Array(hex.length / 2);
+            for (let i = 0; i < out.length; i++) {
+                out[i] = parseInt(hex.substr(i * 2, 2), 16);
+            }
+            return out;
+        }
+
+        async function derivePinHash(pin, saltHex, iterations = PIN_PBKDF2_ITERATIONS) {
+            if (!window.crypto || !window.crypto.subtle) return null;
+            const enc = new TextEncoder();
+            const keyMaterial = await window.crypto.subtle.importKey(
+                'raw',
+                enc.encode(pin),
+                'PBKDF2',
+                false,
+                ['deriveBits']
+            );
+            const bits = await window.crypto.subtle.deriveBits(
+                {
+                    name: 'PBKDF2',
+                    salt: hexToBytes(saltHex),
+                    iterations,
+                    hash: 'SHA-256'
+                },
+                keyMaterial,
+                256
+            );
+            return bytesToHex(new Uint8Array(bits));
+        }
+
+        async function createPinRecord(pin) {
+            const saltBytes = new Uint8Array(16);
+            window.crypto.getRandomValues(saltBytes);
+            const salt = bytesToHex(saltBytes);
+            const hash = await derivePinHash(pin, salt, PIN_PBKDF2_ITERATIONS);
+            if (!hash) return null;
+            return { salt, hash, iterations: PIN_PBKDF2_ITERATIONS, alg: 'PBKDF2-SHA256' };
+        }
+
+        async function verifyPin(pin) {
+            if (appPinHash && appPinHash.salt && appPinHash.hash) {
+                const derived = await derivePinHash(pin, appPinHash.salt, appPinHash.iterations || PIN_PBKDF2_ITERATIONS);
+                if (!derived) return false;
+                return derived === appPinHash.hash;
+            }
+            if (legacyAppPin && legacyAppPin.length === 4) {
+                return pin === legacyAppPin;
+            }
+            return false;
+        }
+
+        async function migrateLegacyPinIfNeeded() {
+            if (appPinHash || !legacyAppPin || legacyAppPin.length !== 4) return;
+            if (!window.crypto || !window.crypto.subtle) return;
+            try {
+                const record = await createPinRecord(legacyAppPin);
+                if (record && safeSet('commander_v5_pin_hash', JSON.stringify(record))) {
+                    appPinHash = record;
+                    legacyAppPin = '';
+                    try { localStorage.removeItem('commander_v4_pin'); } catch (e) {}
+                }
+            } catch (e) {}
+        }
+
+        function updatePinLockoutHint() {
+            const hint = document.getElementById('pinOverlayHint');
+            if (!hint) return;
+            const remainingMs = pinLockoutUntil - Date.now();
+            if (remainingMs > 0) {
+                const secs = Math.ceil(remainingMs / 1000);
+                hint.innerText = `Too many attempts. Try again in ${secs}s.`;
+                hint.style.color = 'var(--danger)';
+                if (!pinLockoutTimer) {
+                    pinLockoutTimer = setInterval(() => {
+                        const rem = pinLockoutUntil - Date.now();
+                        if (rem <= 0) {
+                            clearInterval(pinLockoutTimer);
+                            pinLockoutTimer = null;
+                            hint.innerText = 'Enter your 4-digit PIN to unlock.';
+                            hint.style.color = 'var(--text-dim)';
+                        } else {
+                            hint.innerText = `Too many attempts. Try again in ${Math.ceil(rem / 1000)}s.`;
+                        }
+                    }, 500);
+                }
+            }
+        }
+
+        async function pressPinDigit(d) {
+            if (Date.now() < pinLockoutUntil) {
+                updatePinLockoutHint();
+                return;
+            }
             if (pinEntryBuffer.length >= 4) return;
             pinEntryBuffer += d;
             renderPinDots();
             if (pinEntryBuffer.length === 4) {
-                if (pinEntryBuffer === appPin) {
+                const candidate = pinEntryBuffer;
+                const ok = await verifyPin(candidate);
+                if (ok) {
+                    pinFailedAttempts = 0;
+                    pinLockoutUntil = 0;
+                    try { localStorage.removeItem('commander_v5_pin_lockout'); } catch (e) {}
+                    if (pinLockoutTimer) { clearInterval(pinLockoutTimer); pinLockoutTimer = null; }
                     document.getElementById('pinLockOverlay').classList.add('hidden');
                     pinEntryBuffer = '';
+                    migrateLegacyPinIfNeeded();
                 } else {
-                    document.getElementById('pinOverlayHint').innerText = 'Incorrect PIN. Try again.';
-                    document.getElementById('pinOverlayHint').style.color = 'var(--danger)';
+                    pinFailedAttempts += 1;
+                    if (pinFailedAttempts >= 5) {
+                        const backoffSec = Math.min(300, 15 * Math.pow(2, pinFailedAttempts - 5));
+                        pinLockoutUntil = Date.now() + backoffSec * 1000;
+                        safeSet('commander_v5_pin_lockout', JSON.stringify({ attempts: pinFailedAttempts, until: pinLockoutUntil }));
+                        updatePinLockoutHint();
+                    } else {
+                        document.getElementById('pinOverlayHint').innerText = 'Incorrect PIN. Try again.';
+                        document.getElementById('pinOverlayHint').style.color = 'var(--danger)';
+                    }
                     setTimeout(() => {
                         pinEntryBuffer = '';
                         renderPinDots();
@@ -1817,13 +1980,13 @@
         }
 
         function openPinModal() {
-            const hasPin = Boolean(appPin && appPin.length === 4);
+            const hasPin = hasPinConfigured();
             document.getElementById('pinCurrentLabel').classList.toggle('hidden', !hasPin);
             document.getElementById('pinCurrentInput').classList.toggle('hidden', !hasPin);
             document.getElementById('pinLockNowBtn').classList.toggle('hidden', !hasPin);
             document.getElementById('pinDisableBtn').classList.toggle('hidden', !hasPin);
             document.getElementById('pinModalStatus').innerText = hasPin
-                ? 'PIN lock is active. Update your PIN, lock now, or remove it.'
+                ? 'PIN lock is active (PBKDF2-SHA-256). Update your PIN, lock now, or remove it.'
                 : 'Protect your dashboard on launch with a 4-digit PIN.';
             document.getElementById('pinCurrentInput').value = '';
             document.getElementById('pinNewInput').value = '';
@@ -1835,12 +1998,12 @@
             document.getElementById('pinModal').classList.add('hidden');
         }
 
-        function savePinLock() {
-            const hasPin = Boolean(appPin && appPin.length === 4);
+        async function savePinLock() {
+            const hasPin = hasPinConfigured();
             const cur = document.getElementById('pinCurrentInput').value.trim();
             const next = document.getElementById('pinNewInput').value.trim();
             const conf = document.getElementById('pinConfirmInput').value.trim();
-            if (hasPin && cur !== appPin) {
+            if (hasPin && !(await verifyPin(cur))) {
                 showToast('Current PIN is incorrect');
                 return;
             }
@@ -1852,28 +2015,45 @@
                 showToast('PINs do not match');
                 return;
             }
-            appPin = next;
-            safeSet('commander_v4_pin', appPin);
+            if (window.crypto && window.crypto.subtle) {
+                const record = await createPinRecord(next);
+                if (!record || !safeSet('commander_v5_pin_hash', JSON.stringify(record))) {
+                    showToast('Could not save hashed PIN');
+                    return;
+                }
+                appPinHash = record;
+                legacyAppPin = '';
+                try { localStorage.removeItem('commander_v4_pin'); } catch (e) {}
+            } else {
+                legacyAppPin = next;
+                if (!safeSet('commander_v4_pin', legacyAppPin)) return;
+            }
             closePinModal();
             showToast('4-digit PIN lock saved');
         }
 
-        function disablePinLock() {
+        async function disablePinLock() {
             const cur = document.getElementById('pinCurrentInput').value.trim();
-            if (appPin && cur !== appPin) {
+            if (hasPinConfigured() && !(await verifyPin(cur))) {
                 showToast('Enter your current PIN to remove it');
                 return;
             }
-            appPin = '';
-            safeSet('commander_v4_pin', '');
+            appPinHash = null;
+            legacyAppPin = '';
+            try {
+                localStorage.removeItem('commander_v5_pin_hash');
+                localStorage.removeItem('commander_v4_pin');
+                localStorage.removeItem('commander_v5_pin_lockout');
+            } catch (e) {}
             closePinModal();
             showToast('PIN lock removed');
         }
 
         function lockAppNow() {
-            if (!appPin || appPin.length !== 4) return;
+            if (!hasPinConfigured()) return;
             closePinModal();
             showPinLockOverlay();
+            updatePinLockoutHint();
         }
 
         function updateRateHint() {
@@ -2212,10 +2392,18 @@
         }
 
         function deleteHistoryItem(id) {
+            const tx = entries.find(e => e.id === id);
+            if (tx) {
+                const wName = tx.wallet || 'Cash';
+                if (walletBalances[wName] !== undefined) {
+                    walletBalances[wName] = Number(walletBalances[wName] || 0) + Number(tx.amt || 0);
+                    safeSet('commander_v4_wallets', JSON.stringify(walletBalances));
+                }
+            }
             entries = entries.filter(e => e.id !== id);
             safeSet('commander_v4_ledger', JSON.stringify(entries));
             updateUI();
-            showToast('Transaction removed');
+            showToast('Transaction removed & wallet reconciled');
         }
 
         // Quick Presets
@@ -2347,19 +2535,30 @@
                     newTs = new Date(p[0], p[1] - 1, p[2], oldD.getHours(), oldD.getMinutes(), oldD.getSeconds()).getTime();
                 }
             }
+            const oldTx = entries[idx];
+            const oldWal = oldTx.wallet || 'Cash';
+            const oldAmt = Number(oldTx.amt || 0);
+            const newWal = document.getElementById('editTxWallet').value || 'Cash';
+            if (walletBalances[oldWal] !== undefined) {
+                walletBalances[oldWal] = Number(walletBalances[oldWal] || 0) + oldAmt;
+            }
+            if (walletBalances[newWal] !== undefined) {
+                walletBalances[newWal] = Math.max(0, Number(walletBalances[newWal] || 0) - newAmt);
+            }
             entries[idx] = {
-                ...entries[idx],
+                ...oldTx,
                 desc: document.getElementById('editTxDesc').value.trim() || 'General Item',
                 amt: newAmt,
                 category: document.getElementById('editTxCat').value || 'Other',
-                wallet: document.getElementById('editTxWallet').value || 'Cash',
+                wallet: newWal,
                 timestamp: newTs
             };
             entries.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+            safeSet('commander_v4_wallets', JSON.stringify(walletBalances));
             safeSet('commander_v4_ledger', JSON.stringify(entries));
             closeEditTxModal();
             updateUI();
-            showToast('Transaction updated');
+            showToast('Transaction updated & wallet reconciled');
         }
 
         // Wallets Modal
@@ -2422,10 +2621,18 @@
         }
 
         function deleteTopUp(id) {
+            const item = incomeEntries.find(x => x.id === id);
+            if (item) {
+                const wName = item.wallet || 'Bank';
+                if (walletBalances[wName] !== undefined) {
+                    walletBalances[wName] = Math.max(0, Number(walletBalances[wName] || 0) - Number(item.amt || 0));
+                    safeSet('commander_v4_wallets', JSON.stringify(walletBalances));
+                }
+            }
             incomeEntries = incomeEntries.filter(x => x.id !== id);
             safeSet('commander_v4_income', JSON.stringify(incomeEntries));
             updateUI();
-            showToast('Top-up record removed');
+            showToast('Top-up record removed & wallet reconciled');
         }
 
         // Wallet-to-Wallet Transfers (with optional Fee)
@@ -2460,7 +2667,12 @@
             }
 
             const totalDebit = amt + fee;
-            walletBalances[fromWallet] = Math.max(0, Number(walletBalances[fromWallet] || 0) - totalDebit);
+            const available = Number(walletBalances[fromWallet] || 0);
+            if (available < totalDebit) {
+                showToast(`Insufficient ${fromWallet} balance (MK ${Math.round(available).toLocaleString()} available)`);
+                return;
+            }
+            walletBalances[fromWallet] = Math.max(0, available - totalDebit);
             walletBalances[toWallet] = Number(walletBalances[toWallet] || 0) + amt;
             safeSet('commander_v4_wallets', JSON.stringify(walletBalances));
 
@@ -2497,10 +2709,23 @@
         }
 
         function deleteTransfer(id) {
+            const t = transferEntries.find(x => x.id === id);
+            if (t) {
+                const fromW = t.fromWallet || 'Mobile Money';
+                const toW = t.toWallet || 'Cash';
+                const amt = Number(t.amt || 0);
+                if (walletBalances[toW] !== undefined) {
+                    walletBalances[toW] = Math.max(0, Number(walletBalances[toW] || 0) - amt);
+                }
+                if (walletBalances[fromW] !== undefined) {
+                    walletBalances[fromW] = Number(walletBalances[fromW] || 0) + amt;
+                }
+                safeSet('commander_v4_wallets', JSON.stringify(walletBalances));
+            }
             transferEntries = transferEntries.filter(t => t.id !== id);
             safeSet('commander_v4_transfers', JSON.stringify(transferEntries));
             updateUI();
-            showToast('Transfer record removed');
+            showToast('Transfer record removed & wallets reconciled');
         }
 
         // Category Spending Caps
@@ -2622,12 +2847,13 @@
                 showToast('No history data to export');
                 return;
             }
-            let csvContent = 'Description,Category,Amount (MK),Date\n';
+            let csvContent = 'Description,Category,Wallet,Amount (MK),Date\n';
             entries.forEach(e => {
                 const desc = `"${String(e.desc || '').replace(/"/g, '""')}"`;
                 const cat = `"${String(e.category || 'Other').replace(/"/g, '""')}"`;
+                const wal = `"${String(e.wallet || 'Cash').replace(/"/g, '""')}"`;
                 const dt = new Date(e.timestamp).toLocaleDateString();
-                csvContent += `${desc},${cat},${e.amt},${dt}\n`;
+                csvContent += `${desc},${cat},${wal},${e.amt},${dt}\n`;
             });
             const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
@@ -2642,7 +2868,18 @@
         }
 
         function exportToJSON() {
-            const payload = JSON.stringify(entries, null, 2);
+            const data = {};
+            BACKUP_STORAGE_KEYS.forEach(k => {
+                const val = safeGet(k, null);
+                if (val !== null) data[k] = val;
+            });
+            const bundle = {
+                app: 'Kwacha Cuban',
+                schemaVersion: 2,
+                exportedAt: new Date().toISOString(),
+                data
+            };
+            const payload = JSON.stringify(bundle, null, 2);
             const blob = new Blob([payload], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
@@ -2652,7 +2889,55 @@
             link.click();
             document.body.removeChild(link);
             URL.revokeObjectURL(url);
-            showToast('JSON backup downloaded');
+            showToast('Full JSON backup downloaded');
+        }
+
+        function reloadStateFromStorage() {
+            try { entries = JSON.parse(safeGet('commander_v4_ledger', '[]')); } catch (e) { entries = []; }
+            try { archives = JSON.parse(safeGet('commander_v4_archives', '{}')); } catch (e) { archives = {}; }
+            try {
+                const savedRates = JSON.parse(safeGet('commander_v4_rates', 'null'));
+                exchangeRates = (savedRates && typeof savedRates === 'object') ? { ...DEFAULT_RATES, ...savedRates } : { ...DEFAULT_RATES };
+            } catch (e) { exchangeRates = { ...DEFAULT_RATES }; }
+            try {
+                const savedWallets = JSON.parse(safeGet('commander_v4_wallets', 'null'));
+                walletBalances = (savedWallets && typeof savedWallets === 'object') ? { Cash: 0, Bank: 0, 'Mobile Money': 0, ...savedWallets } : { Cash: 0, Bank: 0, 'Mobile Money': 0 };
+            } catch (e) {}
+            try {
+                const savedPresets = JSON.parse(safeGet('commander_v4_presets', 'null'));
+                quickPresets = Array.isArray(savedPresets) ? savedPresets : [...DEFAULT_PRESETS];
+            } catch (e) {}
+            try {
+                const savedBills = JSON.parse(safeGet('commander_v4_bills', 'null'));
+                recurringBills = Array.isArray(savedBills) ? savedBills : [];
+            } catch (e) {}
+            try {
+                const savedIncome = JSON.parse(safeGet('commander_v4_income', 'null'));
+                incomeEntries = Array.isArray(savedIncome) ? savedIncome : [];
+            } catch (e) {}
+            try {
+                const savedTransfers = JSON.parse(safeGet('commander_v4_transfers', 'null'));
+                transferEntries = Array.isArray(savedTransfers) ? savedTransfers : [];
+            } catch (e) {}
+            try {
+                const savedCaps = JSON.parse(safeGet('commander_v4_caps', 'null'));
+                categoryCaps = (savedCaps && typeof savedCaps === 'object') ? savedCaps : {};
+            } catch (e) {}
+
+            theme = safeGet('commander_theme', 'light');
+            surfaceTone = safeGet('commander_v4_surface', 'cool');
+            if (surfaceTone !== 'cool' && surfaceTone !== 'warm') surfaceTone = 'cool';
+            oledMode = safeGet('commander_v4_oled', '0') === '1';
+            accentKey = safeGet('commander_v4_accent', 'cyan');
+            privacyMode = safeGet('commander_v4_privacy', '0') === '1';
+            budgetMode = safeGet('commander_v4_mode', 'month');
+            periodAnchorTs = parseInt(safeGet('commander_v4_anchor', '0'), 10) || 0;
+            activeMobileTab = safeGet('commander_v4_mobile_tab', 'home');
+
+            const goalInput = document.getElementById('monthlyGoal');
+            if (goalInput) goalInput.value = safeGet('commander_v4_goal', '200000');
+            const targetInput = document.getElementById('targetDate');
+            if (targetInput) targetInput.value = safeGet('commander_v4_target_date', '') || getEndOfMonthISO();
         }
 
         function importBackup(event) {
@@ -2662,17 +2947,55 @@
             reader.onload = function(e) {
                 try {
                     const importedData = JSON.parse(e.target.result);
-                    if (Array.isArray(importedData)) {
+                    if (importedData && typeof importedData === 'object' && !Array.isArray(importedData) && importedData.schemaVersion === 2 && importedData.data && typeof importedData.data === 'object') {
+                        const snapshot = {};
+                        BACKUP_STORAGE_KEYS.forEach(k => {
+                            try { snapshot[k] = localStorage.getItem(k); } catch (err) { snapshot[k] = null; }
+                        });
+                        let ok = true;
+                        for (const k of BACKUP_STORAGE_KEYS) {
+                            if (Object.prototype.hasOwnProperty.call(importedData.data, k)) {
+                                if (!safeSet(k, String(importedData.data[k]))) {
+                                    ok = false;
+                                    break;
+                                }
+                            } else {
+                                try { localStorage.removeItem(k); } catch (err) {}
+                            }
+                        }
+                        if (!ok) {
+                            BACKUP_STORAGE_KEYS.forEach(k => {
+                                try {
+                                    if (snapshot[k] === null) localStorage.removeItem(k);
+                                    else localStorage.setItem(k, snapshot[k]);
+                                } catch (err) {}
+                            });
+                            showToast('Restore failed: storage error (rolled back)');
+                            return;
+                        }
+                        reloadStateFromStorage();
+                        applyTheme();
+                        syncPrivacyIcon();
+                        syncModeButtons();
+                        renderLedgerTypePills();
+                        renderDateFilterPills();
+                        renderFilterPills();
+                        renderQuickPresets();
+                        updateRateHint();
+                        updateUI();
+                        showToast('Full backup restored successfully');
+                    } else if (Array.isArray(importedData)) {
                         entries = importedData.map((item, idx) => ({
                             id: item.id || Date.now() + idx,
                             amt: Number(item.amt) || 0,
                             desc: item.desc || 'Imported Item',
                             category: item.category || 'Other',
+                            wallet: item.wallet || 'Cash',
                             timestamp: item.timestamp || Date.now()
                         }));
                         safeSet('commander_v4_ledger', JSON.stringify(entries));
                         updateUI();
-                        showToast('Backup restored successfully');
+                        showToast('Legacy backup restored successfully');
                     } else {
                         showToast('Invalid backup format');
                     }
