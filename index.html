@@ -5079,6 +5079,80 @@ select.field-input {
             renderProfileModalList();
             showToast(`Removed ${target && target.name ? target.name : 'profile'}`);
         }
+
+        // Hardware/Browser Back Button Support for Modals & Sub-views
+        (function initBackNavigationSupport() {
+            const KC_MODAL_IDS = [
+                'profileModal', 'settingsModal', 'budgetModal', 'aboutModal',
+                'installHelpModal', 'wipeModal', 'editTxModal', 'walletsModal',
+                'billModal', 'topUpModal', 'transferModal', 'capsModal', 'pinModal'
+            ];
+            let modalHistoryDepth = 0;
+            let isHandlingPopState = false;
+            let ignoreNextPopState = false;
+
+            function getOpenModals() {
+                return KC_MODAL_IDS
+                    .map(id => document.getElementById(id))
+                    .filter(el => el && !el.classList.contains('hidden'));
+            }
+
+            function syncModalHistory() {
+                if (isHandlingPopState) return;
+                const openCount = getOpenModals().length;
+                if (openCount > 0 && modalHistoryDepth === 0) {
+                    modalHistoryDepth = 1;
+                    try {
+                        history.pushState({ kcModalOpen: true }, '');
+                    } catch (e) {
+                        modalHistoryDepth = 0;
+                    }
+                } else if (openCount === 0 && modalHistoryDepth > 0) {
+                    modalHistoryDepth = 0;
+                    try {
+                        if (history.state && history.state.kcModalOpen) {
+                            ignoreNextPopState = true;
+                            history.back();
+                        }
+                    } catch (e) {
+                        ignoreNextPopState = false;
+                    }
+                }
+            }
+
+            window.addEventListener('DOMContentLoaded', () => {
+                const observer = new MutationObserver(() => {
+                    syncModalHistory();
+                });
+                KC_MODAL_IDS.forEach((id) => {
+                    const el = document.getElementById(id);
+                    if (el) observer.observe(el, { attributes: true, attributeFilter: ['class'] });
+                });
+            });
+
+            window.addEventListener('popstate', () => {
+                if (ignoreNextPopState) {
+                    ignoreNextPopState = false;
+                    return;
+                }
+                const openModals = getOpenModals();
+                if (openModals.length > 0) {
+                    isHandlingPopState = true;
+                    modalHistoryDepth = 0;
+                    openModals.forEach(el => el.classList.add('hidden'));
+                    setTimeout(() => { isHandlingPopState = false; }, 0);
+                    return;
+                }
+                const isDesktop = window.innerWidth >= 1024;
+                if (isDesktop && typeof activeDesktopPage !== 'undefined' && activeDesktopPage !== 'home') {
+                    applyDesktopPage('home', true);
+                    try { history.pushState({ kcPage: 'home' }, ''); } catch (e) {}
+                } else if (!isDesktop && typeof activeMobileTab !== 'undefined' && activeMobileTab !== 'home') {
+                    switchMobileTab('home', true);
+                    try { history.pushState({ kcTab: 'home' }, ''); } catch (e) {}
+                }
+            });
+        })();
     </script>
 </body>
 </html>
