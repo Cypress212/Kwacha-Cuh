@@ -604,6 +604,21 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   }
 }
 
+    
+@media (min-width: 1024px) {
+  .kc-desk-hide { display: none !important; }
+  .kc-desk-full { grid-column: 1 / -1 !important; }
+  #kcLeftCol.kc-desk-grid-2 {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: start;
+  }
+  #kcLeftCol.kc-desk-grid-2 > * {
+    margin-top: 0 !important;
+  }
+}
+
     </style>
 </head>
 <body class="antialiased">
@@ -735,9 +750,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
         <div id="mainHomeGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
             <!-- LEFT COMMAND COLUMN (4 cols on desktop) -->
-            <div class="lg:col-span-4 space-y-5">
+            <div id="kcLeftCol" class="lg:col-span-4 space-y-5">
                 <!-- Hero Daily Budget Card -->
-                <section class="glass-card p-5 relative overflow-hidden flex flex-col justify-between" style="border-top: 4px solid var(--accent); background-image: radial-gradient(circle at top right, var(--accent-soft), transparent 60%);">
+                <section id="kcHeroBudgetCard" class="glass-card p-5 relative overflow-hidden flex flex-col justify-between" style="border-top: 4px solid var(--accent); background-image: radial-gradient(circle at top right, var(--accent-soft), transparent 60%);">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-1">
                             <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Daily Budget Left</span>
@@ -813,9 +828,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             </div>
 
             <!-- RIGHT WORKSPACE COLUMN (8 cols on desktop) -->
-            <div class="lg:col-span-8 space-y-5">
+            <div id="kcRightCol" class="lg:col-span-8 space-y-5">
                 <!-- Row 1: Wallets + Recurring Bills (2-up balanced row) -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+                <div id="kcWalletsBillsRow" class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
                     <!-- Multi-Wallet Balances & Top-Ups -->
                     <section class="glass-card p-5 flex flex-col justify-between">
                         <div>
@@ -849,7 +864,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                 </div>
 
                 <!-- Row 2: Monthly Analytics & Category Caps -->
-                <section class="glass-card p-5">
+                <section id="kcAnalyticsCard" class="glass-card p-5">
                     <div class="flex items-center justify-between mb-4">
                         <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Monthly Analytics</h2>
                         <span id="analyticsSub" class="hidden lg:inline text-xs font-medium" style="color: var(--text-dim);">Current Month</span>
@@ -1744,6 +1759,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             'commander_v4_oled',
             'commander_v4_accent',
             'commander_v4_mobile_tab',
+            'commander_v4_desktop_page',
             'commander_v4_qs_dismissed',
             'commander_last_month'
         ];
@@ -1816,6 +1832,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
         let categoryChartInstance = null;
         let trendChartInstance = null;
         let activeMobileTab = safeGet('commander_v4_mobile_tab', 'home');
+        let activeDesktopPage = safeGet('commander_v4_desktop_page', 'home');
         let toastTimer = null;
         let walletBalances = { Cash: 0, Bank: 0, 'Mobile Money': 0 };
         let quickPresets = [...DEFAULT_PRESETS];
@@ -3289,6 +3306,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             budgetMode = safeGet('commander_v4_mode', 'month');
             periodAnchorTs = parseInt(safeGet('commander_v4_anchor', '0'), 10) || 0;
             activeMobileTab = safeGet('commander_v4_mobile_tab', 'home');
+            activeDesktopPage = safeGet('commander_v4_desktop_page', 'home');
             quickStartDismissed = safeGet('commander_v4_qs_dismissed', '0') === '1';
 
             const goalInput = document.getElementById('monthlyGoal');
@@ -4111,10 +4129,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                 if (isDesktop) {
                     homeGrid.classList.remove('hidden');
                     homeGrid.classList.add('grid');
+                    applyDesktopPage(activeDesktopPage, true);
                 } else {
                     const showHome = activeMobileTab === 'home';
                     homeGrid.classList.toggle('hidden', !showHome);
                     homeGrid.classList.toggle('grid', showHome);
+                    updateDynamicGreeting();
                 }
             }
 
@@ -4135,11 +4155,30 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
         }
 
         
+        function getTimeGreeting() {
+            const hr = new Date().getHours();
+            return hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
+        }
+
         function updateDynamicGreeting() {
             const el = document.getElementById('kcGreeting');
+            const subEl = document.querySelector('.kc-page-heading p');
             if (!el) return;
-            const hr = new Date().getHours();
-            el.textContent = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
+            const isDesktop = window.innerWidth >= 1024;
+            if (!isDesktop || activeDesktopPage === 'home') {
+                el.textContent = getTimeGreeting();
+                if (subEl) subEl.textContent = 'Your money, clearly.';
+                return;
+            }
+            const meta = {
+                wallets: ['Wallets & Bills', 'Balances, top-ups, transfers, and scheduled bills.'],
+                history: ['Transactions', 'Search, filter, and edit your recorded ledger.'],
+                deploy: ['Budgets & Expenses', 'Daily runway, budget targets, and quick entry.'],
+                trend: ['Reports & Analytics', 'Category breakdown, daily spend trend, and caps.'],
+                data: ['Backup & Data', 'Export CSV/JSON, restore full state, and monthly archives.']
+            }[activeDesktopPage] || [getTimeGreeting(), 'Your money, clearly.'];
+            el.textContent = meta[0];
+            if (subEl) subEl.textContent = meta[1];
         }
 
         function setSidebarActive(tab) {
@@ -4148,46 +4187,97 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             });
         }
 
+        function applyDesktopPage(page, silent) {
+            const validPages = ['home', 'wallets', 'history', 'deploy', 'trend', 'data'];
+            activeDesktopPage = validPages.includes(page) ? page : 'home';
+            safeSet('commander_v4_desktop_page', activeDesktopPage);
+            setSidebarActive(activeDesktopPage);
+            updateDynamicGreeting();
+
+            const qs = document.getElementById('quickStartBanner');
+            const leftCol = document.getElementById('kcLeftCol');
+            const rightCol = document.getElementById('kcRightCol');
+            const heroCard = document.getElementById('kcHeroBudgetCard');
+            const deploySlot = document.getElementById('desktopDeploySlot');
+            const basketCard = document.getElementById('basketCard');
+            const dataSlot = document.getElementById('desktopDataSlot');
+            const walletsRow = document.getElementById('kcWalletsBillsRow');
+            const analyticsCard = document.getElementById('kcAnalyticsCard');
+            const historySlot = document.getElementById('desktopHistorySlot');
+
+            const allToggleEls = [qs, leftCol, rightCol, heroCard, deploySlot, basketCard, dataSlot, walletsRow, analyticsCard, historySlot];
+            allToggleEls.forEach(el => {
+                if (el) el.classList.remove('kc-desk-hide', 'kc-desk-full', 'kc-desk-grid-2');
+            });
+
+            const p = activeDesktopPage;
+            if (p === 'home') {
+                if (dataSlot) dataSlot.classList.add('kc-desk-hide');
+                if (analyticsCard) analyticsCard.classList.add('kc-desk-hide');
+                if (historySlot) historySlot.classList.add('kc-desk-hide');
+            } else if (p === 'wallets') {
+                if (qs) qs.classList.add('kc-desk-hide');
+                if (leftCol) leftCol.classList.add('kc-desk-hide');
+                if (rightCol) rightCol.classList.add('kc-desk-full');
+                if (analyticsCard) analyticsCard.classList.add('kc-desk-hide');
+                if (historySlot) historySlot.classList.add('kc-desk-hide');
+            } else if (p === 'history') {
+                if (qs) qs.classList.add('kc-desk-hide');
+                if (leftCol) leftCol.classList.add('kc-desk-hide');
+                if (rightCol) rightCol.classList.add('kc-desk-full');
+                if (walletsRow) walletsRow.classList.add('kc-desk-hide');
+                if (analyticsCard) analyticsCard.classList.add('kc-desk-hide');
+            } else if (p === 'deploy') {
+                if (qs) qs.classList.add('kc-desk-hide');
+                if (rightCol) rightCol.classList.add('kc-desk-hide');
+                if (leftCol) leftCol.classList.add('kc-desk-full', 'kc-desk-grid-2');
+                if (dataSlot) dataSlot.classList.add('kc-desk-hide');
+            } else if (p === 'trend') {
+                if (qs) qs.classList.add('kc-desk-hide');
+                if (leftCol) leftCol.classList.add('kc-desk-hide');
+                if (rightCol) rightCol.classList.add('kc-desk-full');
+                if (walletsRow) walletsRow.classList.add('kc-desk-hide');
+                if (historySlot) historySlot.classList.add('kc-desk-hide');
+            } else if (p === 'data') {
+                if (qs) qs.classList.add('kc-desk-hide');
+                if (rightCol) rightCol.classList.add('kc-desk-hide');
+                if (leftCol) leftCol.classList.add('kc-desk-full');
+                if (heroCard) heroCard.classList.add('kc-desk-hide');
+                if (deploySlot) deploySlot.classList.add('kc-desk-hide');
+                if (basketCard) basketCard.classList.add('kc-desk-hide');
+            }
+
+            if (!silent) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            if (p === 'trend') {
+                setTimeout(() => {
+                    if (categoryChartInstance) categoryChartInstance.resize();
+                    if (trendChartInstance) trendChartInstance.resize();
+                }, 60);
+            }
+        }
+
         function navigateSection(section) {
-            setSidebarActive(section);
             if (window.innerWidth < 1024) {
+                setSidebarActive(section);
                 const mobileMap = { wallets: 'home', home: 'home', deploy: 'deploy', trend: 'trend', history: 'history', data: 'data' };
                 switchMobileTab(mobileMap[section] || 'home');
                 return;
             }
-            if (section === 'home') {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                return;
-            }
-            const targetIdMap = {
-                wallets: 'walletsGrid',
-                history: 'historySection',
-                deploy: 'desktopDeploySlot',
-                trend: 'categoryChart',
-                data: 'dataSection'
-            };
-            const rawEl = document.getElementById(targetIdMap[section]);
-            const target = rawEl ? (rawEl.closest('.glass-card') || rawEl) : null;
-            if (target) {
-                const y = target.getBoundingClientRect().top + window.scrollY - 92;
-                window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-            }
+            applyDesktopPage(section, false);
         }
 
         function quickAddFocus() {
             if (window.innerWidth < 1024) {
                 switchMobileTab('deploy');
-            } else {
-                const el = document.getElementById('desktopDeploySlot');
-                if (el) {
-                    const y = el.getBoundingClientRect().top + window.scrollY - 92;
-                    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-                }
+            } else if (activeDesktopPage !== 'home' && activeDesktopPage !== 'deploy') {
+                applyDesktopPage('deploy', false);
             }
             setTimeout(() => {
-                const desc = document.getElementById('descInput');
-                if (desc) desc.focus();
-            }, 250);
+                const amt = document.getElementById('amt');
+                if (amt) amt.focus();
+            }, 220);
         }
 
         function switchMobileTab(tab, silent) {
