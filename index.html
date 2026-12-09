@@ -618,6 +618,240 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     margin-top: 0 !important;
   }
 }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #kcLeftCol:not(.kc-desk-hide) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: start;
+  }
+  #kcLeftCol:not(.kc-desk-hide) > * {
+    margin-top: 0 !important;
+  }
+  #kcLeftCol #basketCard,
+  #kcLeftCol #desktopDataSlot {
+    grid-column: 1 / -1;
+  }
+}
+
+
+/* Sideways split allocation */
+#splitContainer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.625rem;
+}
+#splitContainer.split-active {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#splitContainer:not(.split-active) #part1Selects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+#splitContainer.split-active #part1Box,
+#splitContainer.split-active #splitFieldsBox {
+  padding: 0.75rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--card-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+#splitContainer.split-active #part1Selects {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+#splitContainer:not(.split-active) .kc-split-only {
+  display: none;
+}
+.kc-deploy-fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.625rem;
+}
+.kc-deploy-primary,
+.kc-deploy-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+@keyframes kcSplitSlideIn {
+  from { opacity: 0; transform: translateX(-10px) scale(0.985); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+#splitContainer.split-active #part1Box,
+#splitContainer.split-active #splitFieldsBox {
+  animation: kcSplitSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Smooth GPU-composited morphing for split transition */
+#deploySection { view-transition-name: kc-deploy-card; }
+#kcHeroBudgetCard { view-transition-name: kc-hero-card; }
+#kcWalletsBillsRow { view-transition-name: kc-wallets-row; }
+#splitContainer { view-transition-name: kc-split-panel; }
+
+::view-transition-group(kc-deploy-card),
+::view-transition-group(kc-hero-card),
+::view-transition-group(kc-wallets-row),
+::view-transition-group(kc-split-panel) {
+  animation-duration: 0.34s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(kc-deploy-card),
+::view-transition-new(kc-deploy-card),
+::view-transition-old(kc-split-panel),
+::view-transition-new(kc-split-panel) {
+  height: 100%;
+  animation-duration: 0.26s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#deploySection {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+}
+@media (min-width: 1024px) {
+  .kc-deploy-fields {
+    transition: grid-template-columns 0.28s cubic-bezier(0.22, 1, 0.36, 1), gap 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #deploySection.kc-deploy-wide .kc-deploy-fields {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 1rem;
+    align-items: start;
+  }
+  #deploySection.kc-deploy-wide .kc-deploy-primary {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  #deploySection.kc-deploy-wide .kc-deploy-actions {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  #deploySection.kc-deploy-wide #splitContainer {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: stretch;
+  }
+  #mainHomeGrid.kc-split-wide #desktopDeploySlot {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1280px) {
+  #mainHomeGrid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr) !important;
+    transition: grid-template-columns 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #mainHomeGrid.kc-split-wide {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr) !important;
+  }
+  #kcLeftCol {
+    grid-column: 1;
+  }
+  #kcRightCol {
+    grid-column: 2;
+  }
+  #kcLeftCol.kc-desk-full,
+  #kcRightCol.kc-desk-full {
+    grid-column: 1 / -1 !important;
+  }
+  #mainHomeGrid.kc-split-wide #kcWalletsBillsRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+/* Pre-deploy visual polish */
+select.field-input {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2rem !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8' stroke-width='2.2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19.5 8.25l-7.5 7.5-7.5-7.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.65rem center;
+  background-size: 0.9rem 0.9rem;
+}
+@media (min-width: 1024px) {
+  header > div {
+    height: 56px !important;
+  }
+  header #currentDateLabel {
+    display: none !important;
+  }
+  main {
+    padding-top: 20px !important;
+  }
+}
+
+
+/* Smooth page, modal, and function transitions */
+#kcAnalyticsCard { view-transition-name: kc-analytics-card; }
+#desktopHistorySlot { view-transition-name: kc-history-slot; }
+#desktopDataSlot { view-transition-name: kc-data-slot; }
+
+::view-transition-group(*) {
+  animation-duration: 0.3s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes kcBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes kcModalIn {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes kcToastIn {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+#budgetModal:not(.hidden),
+#settingsModal:not(.hidden),
+#aboutModal:not(.hidden),
+#installHelpModal:not(.hidden),
+#wipeModal:not(.hidden),
+#editTxModal:not(.hidden),
+#walletsModal:not(.hidden),
+#billModal:not(.hidden),
+#topUpModal:not(.hidden),
+#transferModal:not(.hidden),
+#capsModal:not(.hidden),
+#pinModal:not(.hidden),
+#pinLockOverlay:not(.hidden) {
+  animation: kcBackdropIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#budgetModal:not(.hidden) > .glass-card,
+#settingsModal:not(.hidden) > .glass-card,
+#aboutModal:not(.hidden) > .glass-card,
+#installHelpModal:not(.hidden) > .glass-card,
+#wipeModal:not(.hidden) > .glass-card,
+#editTxModal:not(.hidden) > .glass-card,
+#walletsModal:not(.hidden) > .glass-card,
+#billModal:not(.hidden) > .glass-card,
+#topUpModal:not(.hidden) > .glass-card,
+#transferModal:not(.hidden) > .glass-card,
+#capsModal:not(.hidden) > .glass-card,
+#pinModal:not(.hidden) > .glass-card,
+#pinLockOverlay:not(.hidden) > .glass-card {
+  animation: kcModalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#foreignCurrencyRow:not(.hidden),
+#customDateRange:not(.hidden),
+#categoryCapsList:not(.hidden),
+#basketCard:not(.hidden) {
+  animation: fadeSlideUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#toast:not(.hidden) {
+  animation: kcToastIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
 
     </style>
 </head>
@@ -650,6 +884,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             </div>
 
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <span id="offlinePill" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border" style="border-color: var(--warn); background: var(--warn-soft); color: var(--warn);" title="You are offline — changes stay saved locally">
+                    <span class="w-1.5 h-1.5 rounded-full" style="background: var(--warn);"></span>
+                    <span>Offline</span>
+                </span>
                 <button id="installBtn" class="btn-ghost h-9 sm:h-10 px-2.5 sm:px-3 text-xs font-bold" style="border-color: var(--accent); color: var(--accent);" onclick="triggerAppInstallation()" title="Install Kwacha Cuban on PC or Mobile">
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
                     <span class="hidden sm:inline">Install App</span>
@@ -721,7 +959,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
         <section class="kc-page-heading">
             <div>
-                <div class="kc-eyebrow">YOUR FINANCES</div>
+                <div class="kc-eyebrow">YOUR FINANCES <span id="kcEyebrowDate" class="hidden lg:inline opacity-75"></span></div>
                 <h2 id="kcGreeting">Good afternoon</h2>
                 <p>Your money, clearly.</p>
             </div>
@@ -747,18 +985,18 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             </div>
         </section>
 
-        <div id="mainHomeGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div id="mainHomeGrid" class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
 
             <!-- LEFT COMMAND COLUMN (4 cols on desktop) -->
-            <div id="kcLeftCol" class="lg:col-span-4 space-y-5">
+            <div id="kcLeftCol" class="xl:col-span-4 space-y-5">
                 <!-- Hero Daily Budget Card -->
                 <section id="kcHeroBudgetCard" class="glass-card p-5 relative overflow-hidden flex flex-col justify-between" style="border-top: 4px solid var(--accent); background-image: radial-gradient(circle at top right, var(--accent-soft), transparent 60%);">
                     <div>
-                        <div class="flex items-center justify-between gap-2 mb-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
                             <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Daily Budget Left</span>
                             <div class="flex items-center gap-1.5 shrink-0">
                                 <button onclick="openBudgetModal()" class="pill-btn text-[11px] px-2.5 py-1" style="border-color: var(--accent); color: var(--accent);">Edit Budget</button>
-                                <span id="statusBadge" class="px-2.5 py-1 rounded-full text-xs font-bold">On Track</span>
+                                <span id="statusBadge" class="px-2.5 py-1 rounded-full text-xs font-bold whitespace-nowrap">On Track</span>
                             </div>
                         </div>
                         <div id="runwaySubtitle" class="text-[11px] font-medium mb-3" style="color: var(--text-dim);">Until end of month</div>
@@ -768,7 +1006,11 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                             <div id="dailyDisplay" class="text-4xl sm:text-[2.65rem] font-extrabold tracking-tight tabular-nums leading-none">0</div>
                         </div>
 
-                        <div class="w-full h-2 rounded-full overflow-hidden my-4" style="background: var(--border);">
+                        <div class="flex items-center justify-between text-[11px] font-semibold mt-3 mb-1.5" style="color: var(--text-dim);">
+                            <span id="budgetPctLabel">0% used</span>
+                            <span id="budgetTotalLabel" class="tabular-nums">of MK 0</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full overflow-hidden mb-4" style="background: var(--border);">
                             <div id="progBar" class="h-full rounded-full transition-all duration-500" style="width: 0%; background: var(--accent);"></div>
                         </div>
                     </div>
@@ -809,7 +1051,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                 <!-- Desktop Data, Backups & Archives Slot -->
                 <div id="desktopDataSlot" class="hidden lg:block">
                     <section id="dataSection" class="glass-card p-5">
-                        <div class="flex items-center justify-between gap-2 mb-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                             <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Data, Backups &amp; Archives</h2>
                             <button onclick="openAboutModal()" class="pill-btn text-[11px] px-2.5 py-1" style="border-color: var(--accent); color: var(--accent);">About &amp; Policy</button>
                         </div>
@@ -828,14 +1070,17 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             </div>
 
             <!-- RIGHT WORKSPACE COLUMN (8 cols on desktop) -->
-            <div id="kcRightCol" class="lg:col-span-8 space-y-5">
+            <div id="kcRightCol" class="xl:col-span-8 space-y-5">
                 <!-- Row 1: Wallets + Recurring Bills (2-up balanced row) -->
                 <div id="kcWalletsBillsRow" class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
                     <!-- Multi-Wallet Balances & Top-Ups -->
                     <section class="glass-card p-5 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between gap-2 mb-3">
-                                <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Wallets</h2>
+                                <div class="flex items-center gap-2">
+                                    <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Wallets</h2>
+                                    <span id="walletsTotalBadge" class="text-[11px] font-extrabold tabular-nums px-2 py-0.5 rounded-full" style="background: var(--accent-soft); color: var(--accent);">MK 0</span>
+                                </div>
                                 <div class="flex items-center gap-1.5 shrink-0">
                                     <button onclick="openTransferModal()" class="pill-btn text-[11px] px-2.5 py-1" style="border-color: var(--border); color: var(--text-main);">Transfer</button>
                                     <button onclick="openTopUpModal()" class="pill-btn text-[11px] px-2.5 py-1" style="border-color: var(--accent); color: var(--accent);">+ Top Up</button>
@@ -962,75 +1207,75 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                 <div id="mobileDeploySlot">
                     <section id="deploySection" class="glass-card p-5 flex flex-col justify-between">
                         <div>
-                            <div class="flex items-center justify-between gap-2 mb-3.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
                                 <h2 class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Add Expense</h2>
                                 <button type="button" id="fxToggleBtn" onclick="toggleForeignCurrency()" class="pill-btn text-[11px] px-2.5 py-1" title="Convert from USD, ZAR, EUR, or GBP">
                                     <span id="rateHint">FX · 1 USD = MK 1,730</span>
                                 </button>
                             </div>
 
-                            <div class="space-y-2.5">
-                                <div id="foreignCurrencyRow" class="hidden grid grid-cols-3 gap-2 p-2.5 rounded-xl border" style="border-color: var(--border); background: var(--card-subtle);">
-                                    <select id="foreignCurrency" class="field-input col-span-1 py-2 px-2.5 text-xs font-semibold" onchange="convertCurrency()">
-                                        <option value="USD">USD</option>
-                                        <option value="ZAR">ZAR</option>
-                                        <option value="EUR">EUR</option>
-                                        <option value="GBP">GBP</option>
-                                    </select>
-                                    <input type="number" id="foreignAmt" class="field-input col-span-2 py-2 px-3 text-xs tabular-nums" placeholder="Foreign amount" inputmode="decimal" oninput="convertCurrency()">
-                                </div>
-
-                                <div class="flex items-center gap-1.5">
-                                    <input type="number" id="amt" min="0" step="100" class="field-input flex-1 min-w-0 tabular-nums font-semibold" placeholder="Amount in MK" inputmode="decimal" oninput="syncSplitFromTotal()">
-                                    <button type="button" onclick="stepMKInput('amt', -100)" class="btn-ghost shrink-0 px-2.5 py-3 text-xs font-bold tabular-nums" aria-label="Decrease amount by 100">-100</button>
-                                    <button type="button" onclick="stepMKInput('amt', 100)" class="btn-ghost shrink-0 px-2.5 py-3 text-xs font-bold tabular-nums" aria-label="Increase amount by 100">+100</button>
-                                </div>
-
-                                <div>
-                                    <input type="text" id="desc" class="field-input" placeholder="Item or description (e.g. Groceries)">
-                                </div>
-
-                                <div class="grid grid-cols-2 gap-2">
-                                    <select id="category" class="field-input py-2.5 px-3 text-xs sm:text-[13px] font-medium">
-                                        <option value="Groceries">Groceries &amp; Food</option>
-                                        <option value="Transport">Transport &amp; Fuel</option>
-                                        <option value="Bills">Bills &amp; Utilities</option>
-                                        <option value="Shopping">Shopping &amp; Gear</option>
-                                        <option value="Health">Health &amp; Wellness</option>
-                                        <option value="Leisure">Leisure &amp; Dining</option>
-                                        <option value="Other">Other</option>
-                                    </select>
-                                    <select id="wallet" class="field-input py-2.5 px-3 text-xs sm:text-[13px] font-medium">
-                                        <option value="Cash">Cash</option>
-                                        <option value="Bank">Bank</option>
-                                        <option value="Mobile Money">Mobile Money</option>
-                                    </select>
-                                </div>
-
-                                <div class="flex items-center justify-between pt-0.5">
-                                    <label class="flex items-center gap-2 cursor-pointer select-none text-xs font-medium" style="color: var(--text-dim);">
-                                        <input type="checkbox" id="splitModeToggle" class="w-4 h-4 rounded accent-emerald-600" onchange="toggleSplitMode()">
-                                        <span>Split across 2 wallets / categories</span>
-                                    </label>
-                                </div>
-
-                                <div id="splitFieldsBox" class="hidden p-3 rounded-2xl border space-y-2.5" style="border-color: var(--border); background: var(--card-subtle);">
-                                    <div class="flex items-center justify-between">
-                                        <span class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-dim);">Split Allocation</span>
-                                        <span class="text-[11px]" style="color: var(--text-dim);">Part 1 uses selections above</span>
+                            <div class="kc-deploy-fields">
+                                <div class="kc-deploy-primary">
+                                    <div id="foreignCurrencyRow" class="hidden grid grid-cols-3 gap-2 p-2.5 rounded-xl border" style="border-color: var(--border); background: var(--card-subtle);">
+                                        <select id="foreignCurrency" class="field-input col-span-1 py-2 px-2.5 text-xs font-semibold" onchange="convertCurrency()">
+                                            <option value="USD">USD</option>
+                                            <option value="ZAR">ZAR</option>
+                                            <option value="EUR">EUR</option>
+                                            <option value="GBP">GBP</option>
+                                        </select>
+                                        <input type="number" id="foreignAmt" class="field-input col-span-2 py-2 px-3 text-xs tabular-nums" placeholder="Foreign amount" inputmode="decimal" oninput="convertCurrency()">
                                     </div>
-                                    <div class="grid grid-cols-2 gap-2">
-                                        <div>
-                                            <label for="splitAmt1" class="block text-[10px] font-semibold mb-1" style="color: var(--text-dim);">Part 1 Amount (MK)</label>
-                                            <input type="number" id="splitAmt1" min="0" step="100" class="field-input py-2 px-3 text-xs tabular-nums" inputmode="decimal" oninput="syncSplitPart(1)">
+
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        <input type="number" id="amt" min="0" step="100" class="field-input flex-1 min-w-[130px] tabular-nums font-semibold" placeholder="Amount in MK" inputmode="decimal" oninput="syncSplitFromTotal()">
+                                        <button type="button" onclick="stepMKInput('amt', -100)" class="btn-ghost shrink-0 px-2.5 py-3 text-xs font-bold tabular-nums" aria-label="Decrease amount by 100">-100</button>
+                                        <button type="button" onclick="stepMKInput('amt', 100)" class="btn-ghost shrink-0 px-2.5 py-3 text-xs font-bold tabular-nums" aria-label="Increase amount by 100">+100</button>
+                                    </div>
+
+                                    <div>
+                                        <input type="text" id="desc" class="field-input" placeholder="Item or description (e.g. Groceries)">
+                                    </div>
+
+                                    <div class="flex items-center justify-between pt-0.5">
+                                        <label class="flex items-center gap-2 cursor-pointer select-none text-xs font-medium" style="color: var(--text-dim);">
+                                            <input type="checkbox" id="splitModeToggle" class="w-4 h-4 rounded" onchange="toggleSplitMode()">
+                                            <span>Split across 2 wallets / categories</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div id="splitContainer">
+                                    <div id="part1Box">
+                                        <div class="kc-split-only text-[10px] font-bold uppercase tracking-wider" style="color: var(--accent);">Part 1</div>
+                                        <div class="kc-split-only">
+                                            <label for="splitAmt1" class="block text-[10px] font-semibold mb-1" style="color: var(--text-dim);">Amount (MK)</label>
+                                            <input type="number" id="splitAmt1" min="0" step="100" class="field-input py-2 px-2.5 text-xs tabular-nums" inputmode="decimal" oninput="syncSplitPart(1)">
                                         </div>
-                                        <div>
-                                            <label for="splitAmt2" class="block text-[10px] font-semibold mb-1" style="color: var(--text-dim);">Part 2 Amount (MK)</label>
-                                            <input type="number" id="splitAmt2" min="0" step="100" class="field-input py-2 px-3 text-xs tabular-nums" inputmode="decimal" oninput="syncSplitPart(2)">
+                                        <div id="part1Selects">
+                                            <select id="category" class="field-input py-2.5 px-2.5 text-xs font-medium">
+                                                <option value="Groceries">Groceries &amp; Food</option>
+                                                <option value="Transport">Transport &amp; Fuel</option>
+                                                <option value="Bills">Bills &amp; Utilities</option>
+                                                <option value="Shopping">Shopping &amp; Gear</option>
+                                                <option value="Health">Health &amp; Wellness</option>
+                                                <option value="Leisure">Leisure &amp; Dining</option>
+                                                <option value="Other">Other</option>
+                                            </select>
+                                            <select id="wallet" class="field-input py-2.5 px-2.5 text-xs font-medium">
+                                                <option value="Cash">Cash</option>
+                                                <option value="Bank">Bank</option>
+                                                <option value="Mobile Money">Mobile Money</option>
+                                            </select>
                                         </div>
                                     </div>
-                                    <div class="grid grid-cols-2 gap-2">
-                                        <select id="splitCat2" class="field-input py-2 px-2.5 text-xs font-medium">
+
+                                    <div id="splitFieldsBox" class="hidden">
+                                        <div class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--accent);">Part 2</div>
+                                        <div>
+                                            <label for="splitAmt2" class="block text-[10px] font-semibold mb-1" style="color: var(--text-dim);">Amount (MK)</label>
+                                            <input type="number" id="splitAmt2" min="0" step="100" class="field-input py-2 px-2.5 text-xs tabular-nums" inputmode="decimal" oninput="syncSplitPart(2)">
+                                        </div>
+                                        <select id="splitCat2" class="field-input py-2.5 px-2.5 text-xs font-medium">
                                             <option value="Groceries">Groceries &amp; Food</option>
                                             <option value="Transport">Transport &amp; Fuel</option>
                                             <option value="Bills">Bills &amp; Utilities</option>
@@ -1039,7 +1284,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                                             <option value="Leisure">Leisure &amp; Dining</option>
                                             <option value="Other">Other</option>
                                         </select>
-                                        <select id="splitWallet2" class="field-input py-2 px-2.5 text-xs font-medium">
+                                        <select id="splitWallet2" class="field-input py-2.5 px-2.5 text-xs font-medium">
                                             <option value="Mobile Money">Mobile Money</option>
                                             <option value="Cash">Cash</option>
                                             <option value="Bank">Bank</option>
@@ -1047,8 +1292,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                                     </div>
                                 </div>
 
-                                <div class="flex gap-2">
-                                    <button onclick="saveExpenseDirect()" class="btn-accent flex-1 min-w-0 uppercase tracking-wider text-sm truncate">
+                                <div class="kc-deploy-actions">
+                                <div class="flex flex-wrap gap-2">
+                                    <button onclick="saveExpenseDirect()" class="btn-accent flex-1 min-w-[140px] uppercase tracking-wider text-sm whitespace-nowrap">
                                         Save Expense
                                     </button>
                                     <button onclick="addToBasket()" class="btn-ghost shrink-0 text-xs px-3" title="Stage in Live Basket to review before confirming">
@@ -1065,6 +1311,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                                         <button id="managePresetsBtn" onclick="toggleManagePresets()" class="text-[11px] font-semibold hover:underline" style="color: var(--accent);">Edit</button>
                                     </div>
                                     <div id="quickPresetsBar" class="flex flex-wrap gap-1.5"></div>
+                                </div>
                                 </div>
                             </div>
                         </div>
@@ -1541,7 +1788,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                     </div>
                 </div>
                 <label class="flex items-center gap-2.5 pt-1 cursor-pointer select-none">
-                    <input type="checkbox" id="topUpAddBudget" checked class="w-4 h-4 rounded accent-emerald-600">
+                    <input type="checkbox" id="topUpAddBudget" checked class="w-4 h-4 rounded">
                     <span class="text-xs font-medium" style="color: var(--text-main);">Also add this amount to Available Budget (MK)</span>
                 </label>
             </div>
@@ -1715,7 +1962,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
     </div>
 
     <!-- Toast Notification -->
-    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl text-sm font-semibold text-white shadow-lg transition-all" style="background: #1c1917;"></div>
+    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl text-sm font-semibold shadow-lg transition-all" style="background: var(--card); color: var(--text-main); border: 1px solid var(--border); border-left: 3px solid var(--accent); box-shadow: var(--shadow);"></div>
 
     <script>
         // Safe storage helpers
@@ -1896,9 +2143,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             const savedTarget = safeGet('commander_v4_target_date', '');
             document.getElementById('targetDate').value = savedTarget || getEndOfMonthISO();
             syncModeButtons();
-            document.getElementById('currentDateLabel').innerText = new Date().toLocaleDateString(undefined, {
+            const dateStr = new Date().toLocaleDateString(undefined, {
                 weekday: 'short', year: 'numeric', month: 'short', day: 'numeric'
             });
+            document.getElementById('currentDateLabel').innerText = dateStr;
+            const eyebrowDateEl = document.getElementById('kcEyebrowDate');
+            if (eyebrowDateEl) eyebrowDateEl.innerText = ' · ' + dateStr.toUpperCase();
 
             // Enter key support in form & drawer
             ['amt', 'desc'].forEach(id => {
@@ -1945,6 +2195,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
             applyTheme();
             syncPrivacyIcon();
+            syncOnlineStatus();
             if (hasPinConfigured()) {
                 showPinLockOverlay();
                 migrateLegacyPinIfNeeded();
@@ -2178,6 +2429,17 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                 icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>';
             }
         }
+
+        function syncOnlineStatus(announce) {
+            const pill = document.getElementById('offlinePill');
+            const isOffline = navigator.onLine === false;
+            if (pill) pill.classList.toggle('hidden', !isOffline);
+            if (announce) {
+                showToast(isOffline ? 'Offline mode — data stays saved locally' : 'Back online');
+            }
+        }
+        window.addEventListener('online', () => syncOnlineStatus(true));
+        window.addEventListener('offline', () => syncOnlineStatus(true));
 
         function togglePrivacyMode() {
             privacyMode = !privacyMode;
@@ -2574,10 +2836,27 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             safeSet('commander_last_month', currentMonthKey);
         }
 
+        function runViewTransition(fn) {
+            const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (document.startViewTransition && !reduced) {
+                document.startViewTransition(fn);
+            } else {
+                fn();
+            }
+        }
+
         function toggleSplitMode() {
             const isSplit = document.getElementById('splitModeToggle').checked;
-            document.getElementById('splitFieldsBox').classList.toggle('hidden', !isSplit);
-            if (isSplit) syncSplitFromTotal();
+            runViewTransition(() => {
+                const sc = document.getElementById('splitContainer');
+                const ds = document.getElementById('deploySection');
+                const hg = document.getElementById('mainHomeGrid');
+                if (sc) sc.classList.toggle('split-active', isSplit);
+                if (ds) ds.classList.toggle('kc-deploy-wide', isSplit);
+                if (hg) hg.classList.toggle('kc-split-wide', isSplit);
+                document.getElementById('splitFieldsBox').classList.toggle('hidden', !isSplit);
+                if (isSplit) syncSplitFromTotal();
+            });
         }
 
         function syncSplitFromTotal() {
@@ -2646,7 +2925,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                 document.getElementById('splitAmt1').value = '';
                 document.getElementById('splitAmt2').value = '';
                 document.getElementById('splitModeToggle').checked = false;
-                document.getElementById('splitFieldsBox').classList.add('hidden');
+                toggleSplitMode();
             } else {
                 const val = parseFloat(a.value);
                 if (isNaN(val) || val <= 0) {
@@ -2709,7 +2988,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                 document.getElementById('splitAmt1').value = '';
                 document.getElementById('splitAmt2').value = '';
                 document.getElementById('splitModeToggle').checked = false;
-                document.getElementById('splitFieldsBox').classList.add('hidden');
+                toggleSplitMode();
                 updateUI();
                 showToast('Added 2 split items to live basket');
                 return;
@@ -3436,10 +3715,20 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             display.innerText = privacyMode ? '••••' : finalDaily.toLocaleString();
             display.style.color = finalDaily < 0 ? 'var(--danger)' : 'var(--accent)';
 
-            const pct = Math.min(100, Math.max(0, (spentThisMonth / goal) * 100));
+            const pctRaw = Math.max(0, Math.round((spentThisMonth / goal) * 100));
+            const pct = Math.min(100, (spentThisMonth / goal) * 100);
             const progBar = document.getElementById('progBar');
             progBar.style.width = pct + '%';
             progBar.style.background = pct >= 100 ? 'var(--danger)' : pct >= 80 ? 'var(--warn)' : 'var(--accent)';
+            const pctLabelEl = document.getElementById('budgetPctLabel');
+            const totalLabelEl = document.getElementById('budgetTotalLabel');
+            if (pctLabelEl) {
+                pctLabelEl.innerText = `${pctRaw}% used`;
+                pctLabelEl.style.color = pct >= 100 ? 'var(--danger)' : pct >= 80 ? 'var(--warn)' : 'var(--text-dim)';
+            }
+            if (totalLabelEl) {
+                totalLabelEl.innerText = `of ${formatMK(goal)}`;
+            }
 
             const badge = document.getElementById('statusBadge');
             if (isDatePassed) {
@@ -3533,6 +3822,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                 const splitBar = document.getElementById('walletSplitBar');
                 if (splitBar) {
                     const totalBal = Object.keys(WALLET_META).reduce((s, w) => s + Math.max(0, Number(walletBalances[w] || 0)), 0);
+                    const totalBadge = document.getElementById('walletsTotalBadge');
+                    if (totalBadge) totalBadge.innerText = formatMK(totalBal);
                     if (totalBal > 0) {
                         splitBar.innerHTML = Object.keys(WALLET_META).map(wName => {
                             const bal = Math.max(0, Number(walletBalances[wName] || 0));
@@ -3608,7 +3899,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                             </div>
                         </div>
                     `;
-                }).join('') || `<p class="text-center py-3 text-xs" style="color: var(--text-dim);">Schedule rent, power, or subscriptions to pay them in one tap.</p>`;
+                }).join('') || `<div class="p-4 rounded-2xl border border-dashed text-center text-xs" style="border-color: var(--border); color: var(--text-dim); background: var(--card-subtle);">Schedule rent, power, or subscriptions to pay them in one tap.</div>`;
             }
 
             // Archives
@@ -3736,7 +4027,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
                         </div>
                     </div>
                 `;
-            }).join('') || `<div class="col-span-full text-center py-8 text-sm" style="color: var(--text-dim);">No matching transactions yet. Add an expense or click <b>Load Sample Data</b> below to preview charts.</div>`;
+            }).join('') || `<div class="col-span-full p-6 rounded-2xl border border-dashed text-center text-sm" style="border-color: var(--border); color: var(--text-dim); background: var(--card-subtle);">No matching transactions yet. Add an expense or click <b>Load Sample Data</b> below to preview charts.</div>`;
 
             // Month-over-Month Comparison
             const compEl = document.getElementById('monthComparisonBar');
@@ -3976,8 +4267,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
             if (qs) qs.classList.add('hidden');
         }
         function toggleCapsCollapse() {
-            capsExpanded = !capsExpanded;
-            updateUI();
+            runViewTransition(() => {
+                capsExpanded = !capsExpanded;
+                updateUI();
+            });
         }
 
         function openAboutModal() {
@@ -4189,68 +4482,74 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
         function applyDesktopPage(page, silent) {
             const validPages = ['home', 'wallets', 'history', 'deploy', 'trend', 'data'];
-            activeDesktopPage = validPages.includes(page) ? page : 'home';
-            safeSet('commander_v4_desktop_page', activeDesktopPage);
-            setSidebarActive(activeDesktopPage);
-            updateDynamicGreeting();
+            const nextPage = validPages.includes(page) ? page : 'home';
+            const updateDOM = () => {
+                activeDesktopPage = nextPage;
+                safeSet('commander_v4_desktop_page', activeDesktopPage);
+                setSidebarActive(activeDesktopPage);
+                updateDynamicGreeting();
 
-            const qs = document.getElementById('quickStartBanner');
-            const leftCol = document.getElementById('kcLeftCol');
-            const rightCol = document.getElementById('kcRightCol');
-            const heroCard = document.getElementById('kcHeroBudgetCard');
-            const deploySlot = document.getElementById('desktopDeploySlot');
-            const basketCard = document.getElementById('basketCard');
-            const dataSlot = document.getElementById('desktopDataSlot');
-            const walletsRow = document.getElementById('kcWalletsBillsRow');
-            const analyticsCard = document.getElementById('kcAnalyticsCard');
-            const historySlot = document.getElementById('desktopHistorySlot');
+                const qs = document.getElementById('quickStartBanner');
+                const leftCol = document.getElementById('kcLeftCol');
+                const rightCol = document.getElementById('kcRightCol');
+                const heroCard = document.getElementById('kcHeroBudgetCard');
+                const deploySlot = document.getElementById('desktopDeploySlot');
+                const basketCard = document.getElementById('basketCard');
+                const dataSlot = document.getElementById('desktopDataSlot');
+                const walletsRow = document.getElementById('kcWalletsBillsRow');
+                const analyticsCard = document.getElementById('kcAnalyticsCard');
+                const historySlot = document.getElementById('desktopHistorySlot');
 
-            const allToggleEls = [qs, leftCol, rightCol, heroCard, deploySlot, basketCard, dataSlot, walletsRow, analyticsCard, historySlot];
-            allToggleEls.forEach(el => {
-                if (el) el.classList.remove('kc-desk-hide', 'kc-desk-full', 'kc-desk-grid-2');
-            });
+                const allToggleEls = [qs, leftCol, rightCol, heroCard, deploySlot, basketCard, dataSlot, walletsRow, analyticsCard, historySlot];
+                allToggleEls.forEach(el => {
+                    if (el) el.classList.remove('kc-desk-hide', 'kc-desk-full', 'kc-desk-grid-2');
+                });
 
-            const p = activeDesktopPage;
-            if (p === 'home') {
-                if (dataSlot) dataSlot.classList.add('kc-desk-hide');
-                if (analyticsCard) analyticsCard.classList.add('kc-desk-hide');
-                if (historySlot) historySlot.classList.add('kc-desk-hide');
-            } else if (p === 'wallets') {
-                if (qs) qs.classList.add('kc-desk-hide');
-                if (leftCol) leftCol.classList.add('kc-desk-hide');
-                if (rightCol) rightCol.classList.add('kc-desk-full');
-                if (analyticsCard) analyticsCard.classList.add('kc-desk-hide');
-                if (historySlot) historySlot.classList.add('kc-desk-hide');
-            } else if (p === 'history') {
-                if (qs) qs.classList.add('kc-desk-hide');
-                if (leftCol) leftCol.classList.add('kc-desk-hide');
-                if (rightCol) rightCol.classList.add('kc-desk-full');
-                if (walletsRow) walletsRow.classList.add('kc-desk-hide');
-                if (analyticsCard) analyticsCard.classList.add('kc-desk-hide');
-            } else if (p === 'deploy') {
-                if (qs) qs.classList.add('kc-desk-hide');
-                if (rightCol) rightCol.classList.add('kc-desk-hide');
-                if (leftCol) leftCol.classList.add('kc-desk-full', 'kc-desk-grid-2');
-                if (dataSlot) dataSlot.classList.add('kc-desk-hide');
-            } else if (p === 'trend') {
-                if (qs) qs.classList.add('kc-desk-hide');
-                if (leftCol) leftCol.classList.add('kc-desk-hide');
-                if (rightCol) rightCol.classList.add('kc-desk-full');
-                if (walletsRow) walletsRow.classList.add('kc-desk-hide');
-                if (historySlot) historySlot.classList.add('kc-desk-hide');
-            } else if (p === 'data') {
-                if (qs) qs.classList.add('kc-desk-hide');
-                if (rightCol) rightCol.classList.add('kc-desk-hide');
-                if (leftCol) leftCol.classList.add('kc-desk-full');
-                if (heroCard) heroCard.classList.add('kc-desk-hide');
-                if (deploySlot) deploySlot.classList.add('kc-desk-hide');
-                if (basketCard) basketCard.classList.add('kc-desk-hide');
-            }
+                const p = activeDesktopPage;
+                if (p === 'home') {
+                    if (dataSlot) dataSlot.classList.add('kc-desk-hide');
+                    if (analyticsCard) analyticsCard.classList.add('kc-desk-hide');
+                    if (historySlot) historySlot.classList.add('kc-desk-hide');
+                } else if (p === 'wallets') {
+                    if (qs) qs.classList.add('kc-desk-hide');
+                    if (leftCol) leftCol.classList.add('kc-desk-hide');
+                    if (rightCol) rightCol.classList.add('kc-desk-full');
+                    if (analyticsCard) analyticsCard.classList.add('kc-desk-hide');
+                    if (historySlot) historySlot.classList.add('kc-desk-hide');
+                } else if (p === 'history') {
+                    if (qs) qs.classList.add('kc-desk-hide');
+                    if (leftCol) leftCol.classList.add('kc-desk-hide');
+                    if (rightCol) rightCol.classList.add('kc-desk-full');
+                    if (walletsRow) walletsRow.classList.add('kc-desk-hide');
+                    if (analyticsCard) analyticsCard.classList.add('kc-desk-hide');
+                } else if (p === 'deploy') {
+                    if (qs) qs.classList.add('kc-desk-hide');
+                    if (rightCol) rightCol.classList.add('kc-desk-hide');
+                    if (leftCol) leftCol.classList.add('kc-desk-full', 'kc-desk-grid-2');
+                    if (dataSlot) dataSlot.classList.add('kc-desk-hide');
+                } else if (p === 'trend') {
+                    if (qs) qs.classList.add('kc-desk-hide');
+                    if (leftCol) leftCol.classList.add('kc-desk-hide');
+                    if (rightCol) rightCol.classList.add('kc-desk-full');
+                    if (walletsRow) walletsRow.classList.add('kc-desk-hide');
+                    if (historySlot) historySlot.classList.add('kc-desk-hide');
+                } else if (p === 'data') {
+                    if (qs) qs.classList.add('kc-desk-hide');
+                    if (rightCol) rightCol.classList.add('kc-desk-hide');
+                    if (leftCol) leftCol.classList.add('kc-desk-full');
+                    if (heroCard) heroCard.classList.add('kc-desk-hide');
+                    if (deploySlot) deploySlot.classList.add('kc-desk-hide');
+                    if (basketCard) basketCard.classList.add('kc-desk-hide');
+                }
+            };
 
             if (!silent) {
+                runViewTransition(updateDOM);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                updateDOM();
             }
-            if (p === 'trend') {
+            if (nextPage === 'trend') {
                 setTimeout(() => {
                     if (categoryChartInstance) categoryChartInstance.resize();
                     if (trendChartInstance) trendChartInstance.resize();
@@ -4282,55 +4581,61 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
         function switchMobileTab(tab, silent) {
             const validTabs = ['home', 'deploy', 'trend', 'history', 'data'];
-            activeMobileTab = validTabs.includes(tab) ? tab : 'home';
-            safeSet('commander_v4_mobile_tab', activeMobileTab);
+            const nextTab = validTabs.includes(tab) ? tab : 'home';
+            const updateMobileDOM = () => {
+                activeMobileTab = nextTab;
+                safeSet('commander_v4_mobile_tab', activeMobileTab);
 
-            const isDesktop = window.innerWidth >= 1024;
-            const homeGrid = document.getElementById('mainHomeGrid');
-            if (homeGrid && !isDesktop) {
-                const showHome = activeMobileTab === 'home';
-                homeGrid.classList.toggle('hidden', !showHome);
-                homeGrid.classList.toggle('grid', showHome);
-                if (showHome) {
-                    homeGrid.classList.add('tab-panel-anim');
+                const isDesktop = window.innerWidth >= 1024;
+                const homeGrid = document.getElementById('mainHomeGrid');
+                if (homeGrid && !isDesktop) {
+                    const showHome = activeMobileTab === 'home';
+                    homeGrid.classList.toggle('hidden', !showHome);
+                    homeGrid.classList.toggle('grid', showHome);
+                    if (showHome) {
+                        homeGrid.classList.add('tab-panel-anim');
+                    }
                 }
-            }
 
-            const tabIds = {
-                deploy: 'mobileTabDeploy',
-                trend: 'mobileTabTrend',
-                history: 'mobileTabHistory',
-                data: 'mobileTabData'
-            };
-            Object.keys(tabIds).forEach(k => {
-                const el = document.getElementById(tabIds[k]);
-                if (!el) return;
-                const isActive = activeMobileTab === k;
-                el.classList.toggle('hidden', !isActive);
-                if (isActive) {
-                    el.classList.add('tab-panel-anim');
-                }
-            });
+                const tabIds = {
+                    deploy: 'mobileTabDeploy',
+                    trend: 'mobileTabTrend',
+                    history: 'mobileTabHistory',
+                    data: 'mobileTabData'
+                };
+                Object.keys(tabIds).forEach(k => {
+                    const el = document.getElementById(tabIds[k]);
+                    if (!el) return;
+                    const isActive = activeMobileTab === k;
+                    el.classList.toggle('hidden', !isActive);
+                    if (isActive) {
+                        el.classList.add('tab-panel-anim');
+                    }
+                });
 
-            const dockMap = {
-                home: 'dockBtnHome',
-                deploy: 'dockBtnDeploy',
-                trend: 'dockBtnTrend',
-                history: 'dockBtnHistory',
-                data: 'dockBtnData'
+                const dockMap = {
+                    home: 'dockBtnHome',
+                    deploy: 'dockBtnDeploy',
+                    trend: 'dockBtnTrend',
+                    history: 'dockBtnHistory',
+                    data: 'dockBtnData'
+                };
+                Object.keys(dockMap).forEach(k => {
+                    const btn = document.getElementById(dockMap[k]);
+                    if (btn) btn.classList.toggle('active', activeMobileTab === k);
+                });
             };
-            Object.keys(dockMap).forEach(k => {
-                const btn = document.getElementById(dockMap[k]);
-                if (btn) btn.classList.toggle('active', activeMobileTab === k);
-            });
 
             if (!silent) {
+                runViewTransition(updateMobileDOM);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
-                if (activeMobileTab === 'trend' && trendChartInstance) {
+                if (nextTab === 'trend' && trendChartInstance) {
                     requestAnimationFrame(() => trendChartInstance.resize());
-                } else if (activeMobileTab === 'home' && categoryChartInstance) {
+                } else if (nextTab === 'home' && categoryChartInstance) {
                     requestAnimationFrame(() => categoryChartInstance.resize());
                 }
+            } else {
+                updateMobileDOM();
             }
         }
     </script>
