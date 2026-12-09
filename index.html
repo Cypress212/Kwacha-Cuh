@@ -3606,9 +3606,13 @@ select.field-input {
                 const val = safeGet(k, null);
                 if (val !== null) data[k] = val;
             });
+            const prof = typeof getActiveProfile === 'function' ? getActiveProfile() : null;
+            const profName = prof && prof.name ? prof.name.trim() : '';
+            const profSlug = profName ? profName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') : '';
             const bundle = {
                 app: 'Kwacha Cuban',
                 schemaVersion: 2,
+                profileName: profName || undefined,
                 exportedAt: new Date().toISOString(),
                 data
             };
@@ -3617,7 +3621,8 @@ select.field-input {
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
             link.href = url;
-            link.download = `kwacha_cuban_backup_${new Date().toISOString().split('T')[0]}.json`;
+            const datePart = new Date().toISOString().split('T')[0];
+            link.download = profSlug ? `kwacha-cuban-${profSlug}-backup-${datePart}.json` : `kwacha-cuban-backup-${datePart}.json`;
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
