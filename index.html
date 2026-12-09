@@ -4633,6 +4633,7 @@ select.field-input {
             };
 
             if (!silent) {
+                if (window.innerWidth >= 1024 && typeof window.__kcSyncViewHistory === 'function') window.__kcSyncViewHistory(nextPage);
                 runViewTransition(updateDOM);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             } else {
@@ -4716,6 +4717,7 @@ select.field-input {
             };
 
             if (!silent) {
+                if (window.innerWidth < 1024 && typeof window.__kcSyncViewHistory === 'function') window.__kcSyncViewHistory(nextTab);
                 runViewTransition(updateMobileDOM);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
                 if (nextTab === 'trend' && trendChartInstance) {
@@ -5080,7 +5082,7 @@ select.field-input {
             showToast(`Removed ${target && target.name ? target.name : 'profile'}`);
         }
 
-        // Hardware/Browser Back Button Support for Modals & Sub-views
+        // Hardware/Browser Back Button Support (Modals + WhatsApp-style Sub-view -> Home)
         (function initBackNavigationSupport() {
             const KC_MODAL_IDS = [
                 'profileModal', 'settingsModal', 'budgetModal', 'aboutModal',
@@ -5088,6 +5090,7 @@ select.field-input {
                 'billModal', 'topUpModal', 'transferModal', 'capsModal', 'pinModal'
             ];
             let modalHistoryDepth = 0;
+            let viewHistoryDepth = 0;
             let isHandlingPopState = false;
             let ignoreNextPopState = false;
 
@@ -5120,6 +5123,35 @@ select.field-input {
                 }
             }
 
+            window.__kcSyncViewHistory = function (viewName) {
+                if (isHandlingPopState) return;
+                const isSubView = Boolean(viewName && viewName !== 'home');
+                if (isSubView && viewHistoryDepth === 0) {
+                    viewHistoryDepth = 1;
+                    try {
+                        history.pushState({ kcSubView: viewName }, '');
+                    } catch (e) {
+                        viewHistoryDepth = 0;
+                    }
+                } else if (isSubView && viewHistoryDepth === 1) {
+                    try {
+                        if (history.state && history.state.kcSubView) {
+                            history.replaceState({ kcSubView: viewName }, '');
+                        }
+                    } catch (e) {}
+                } else if (!isSubView && viewHistoryDepth > 0 && modalHistoryDepth === 0) {
+                    viewHistoryDepth = 0;
+                    try {
+                        if (history.state && history.state.kcSubView) {
+                            ignoreNextPopState = true;
+                            history.back();
+                        }
+                    } catch (e) {
+                        ignoreNextPopState = false;
+                    }
+                }
+            };
+
             window.addEventListener('DOMContentLoaded', () => {
                 const observer = new MutationObserver(() => {
                     syncModalHistory();
@@ -5128,6 +5160,10 @@ select.field-input {
                     const el = document.getElementById(id);
                     if (el) observer.observe(el, { attributes: true, attributeFilter: ['class'] });
                 });
+                const initialView = window.innerWidth >= 1024
+                    ? (typeof activeDesktopPage !== 'undefined' ? activeDesktopPage : 'home')
+                    : (typeof activeMobileTab !== 'undefined' ? activeMobileTab : 'home');
+                window.__kcSyncViewHistory(initialView);
             });
 
             window.addEventListener('popstate', () => {
@@ -5145,14 +5181,21 @@ select.field-input {
                 }
                 const isDesktop = window.innerWidth >= 1024;
                 if (isDesktop && typeof activeDesktopPage !== 'undefined' && activeDesktopPage !== 'home') {
-                    applyDesktopPage('home', true);
-                    try { history.pushState({ kcPage: 'home' }, ''); } catch (e) {}
+                    isHandlingPopState = true;
+                    viewHistoryDepth = 0;
+                    applyDesktopPage('home', false);
+                    setTimeout(() => { isHandlingPopState = false; }, 0);
                 } else if (!isDesktop && typeof activeMobileTab !== 'undefined' && activeMobileTab !== 'home') {
-                    switchMobileTab('home', true);
-                    try { history.pushState({ kcTab: 'home' }, ''); } catch (e) {}
+                    isHandlingPopState = true;
+                    viewHistoryDepth = 0;
+                    switchMobileTab('home', false);
+                    setTimeout(() => { isHandlingPopState = false; }, 0);
+                } else {
+                    viewHistoryDepth = 0;
                 }
             });
         })();
+
     </script>
 </body>
 </html>
