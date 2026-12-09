@@ -822,6 +822,7 @@ select.field-input {
 #topUpModal:not(.hidden),
 #transferModal:not(.hidden),
 #capsModal:not(.hidden),
+#profileModal:not(.hidden),
 #pinModal:not(.hidden),
 #pinLockOverlay:not(.hidden) {
   animation: kcBackdropIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
@@ -837,6 +838,7 @@ select.field-input {
 #topUpModal:not(.hidden) > .glass-card,
 #transferModal:not(.hidden) > .glass-card,
 #capsModal:not(.hidden) > .glass-card,
+#profileModal:not(.hidden) > .glass-card,
 #pinModal:not(.hidden) > .glass-card,
 #pinLockOverlay:not(.hidden) > .glass-card {
   animation: kcModalIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
@@ -895,14 +897,14 @@ select.field-input {
                 <button id="privacyBtn" onclick="togglePrivacyMode()" class="btn-ghost flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 p-0" aria-label="Toggle Privacy Mode" title="Hide / Show Balances">
                     <svg id="privacyEyeIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                 </button>
-                <button id="pinBtn" onclick="openPinModal()" class="btn-ghost flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 p-0" aria-label="PIN Lock Settings" title="4-Digit PIN Lock">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+                <button id="profileBtn" onclick="openProfileModal()" class="btn-ghost flex items-center gap-1.5 h-9 sm:h-10 px-2 sm:px-2.5" aria-label="Local Profile" title="Local Profile & Switcher">
+                    <span id="headerProfileBadge" class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-extrabold shrink-0" style="background: var(--accent-soft); color: var(--accent);">KC</span>
+                    <span id="headerProfileName" class="hidden sm:inline text-xs font-semibold max-w-[96px] truncate">Profile</span>
                 </button>
                 <button onclick="openSettingsModal()" class="btn-ghost flex items-center gap-1.5 h-9 sm:h-10 px-2.5 sm:px-3" aria-label="Appearance and Rates Settings" title="Appearance & Exchange Rates">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                     <span class="hidden sm:inline">Settings</span>
                 </button>
-                <button id="themeBtn" onclick="toggleTheme()" class="btn-ghost flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 p-0 text-base" aria-label="Toggle Theme">🌙</button>
             </div>
         </div>
     </header>
@@ -940,6 +942,14 @@ select.field-input {
             </button>
         </nav>
         <div class="kc-side-bottom">
+            <button type="button" id="sidebarProfileCard" onclick="openProfileModal()" class="w-full flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition-colors hover:border-[var(--accent)]" style="border-color: var(--border); background: var(--card-subtle);">
+                <span id="sidebarProfileBadge" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0" style="background: var(--accent-soft); color: var(--accent);">KC</span>
+                <span class="min-w-0 flex-1">
+                    <strong id="sidebarProfileName" class="block text-xs font-bold truncate" style="color: var(--text-main);">Local Profile</strong>
+                    <small id="sidebarProfileSub" class="block text-[10px] truncate" style="color: var(--text-dim);">Tap to personalize</small>
+                </span>
+                <svg class="w-3.5 h-3.5 shrink-0 opacity-60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+            </button>
             <div class="kc-private-note">
                 <span class="kc-private-dot"></span>
                 <div>
@@ -1478,6 +1488,13 @@ select.field-input {
             <div class="space-y-3 pb-4 border-b" style="border-color: var(--border);">
                 <div class="flex items-center justify-between gap-3">
                     <div>
+                        <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Theme</div>
+                        <div class="text-[11px]" style="color: var(--text-dim);">Switch between Light &amp; Dark mode</div>
+                    </div>
+                    <button id="themeBtn" type="button" onclick="toggleTheme()" class="btn-ghost text-xs px-3 py-1.5 font-bold" aria-label="Toggle Theme">🌙 Dark</button>
+                </div>
+                <div class="flex items-center justify-between gap-3">
+                    <div>
                         <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Accent Color</div>
                     </div>
                     <div class="flex items-center gap-2">
@@ -1895,6 +1912,62 @@ select.field-input {
         </div>
     </div>
 
+    <!-- Local Profile & Switcher Modal -->
+    <div id="profileModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="glass-card w-full max-w-md max-h-[90vh] overflow-y-auto custom-scroll p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div id="profileModalAvatar" class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-extrabold shrink-0" style="background: var(--accent-soft); color: var(--accent);">KC</div>
+                    <div class="min-w-0">
+                        <h3 class="text-base font-bold truncate" id="profileModalHeading">Local Profile</h3>
+                        <p class="text-[11px] truncate" style="color: var(--text-dim);" id="profileModalSub">Stored only on this device</p>
+                    </div>
+                </div>
+                <button onclick="closeProfileModal()" class="text-sm font-bold px-2 py-1" style="color: var(--text-dim);">✕</button>
+            </div>
+
+            <div class="space-y-3">
+                <div>
+                    <label for="profileNameInput" class="block text-xs font-semibold mb-1" style="color: var(--text-dim);">Display Name</label>
+                    <input type="text" id="profileNameInput" maxlength="40" class="field-input text-sm" placeholder="e.g. Joseph Kampenya">
+                </div>
+                <div>
+                    <label for="profileHandleInput" class="block text-xs font-semibold mb-1" style="color: var(--text-dim);">Email or Username (Optional)</label>
+                    <input type="text" id="profileHandleInput" maxlength="60" class="field-input text-sm" placeholder="e.g. joseph@email.com or @joseph">
+                </div>
+                <div>
+                    <label for="profilePhoneInput" class="block text-xs font-semibold mb-1" style="color: var(--text-dim);">Phone (Optional)</label>
+                    <input type="tel" id="profilePhoneInput" maxlength="25" class="field-input text-sm" placeholder="e.g. +265 994 026 866">
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 p-3 rounded-xl border" style="border-color: var(--border); background: var(--card-subtle);">
+                <div class="min-w-0">
+                    <div class="text-xs font-bold" style="color: var(--text-main);">4-Digit PIN Lock</div>
+                    <div id="profilePinStatus" class="text-[11px]" style="color: var(--text-dim);">Off · Tap to protect this profile</div>
+                </div>
+                <button type="button" onclick="closeProfileModal(); openPinModal();" class="btn-ghost text-xs px-3 py-1.5 shrink-0">Manage PIN</button>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-1">
+                <button type="button" onclick="closeProfileModal()" class="btn-ghost text-sm">Cancel</button>
+                <button type="button" onclick="saveActiveProfile()" class="btn-accent px-5 py-2 text-sm">Save Profile</button>
+            </div>
+
+            <div class="pt-3 border-t space-y-2.5" style="border-color: var(--border);">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-dim);">Device Profiles</span>
+                    <span class="text-[11px]" style="color: var(--text-dim);">Separate local budgets</span>
+                </div>
+                <div id="profileList" class="space-y-2"></div>
+                <div class="flex gap-2 pt-1">
+                    <input type="text" id="newProfileNameInput" maxlength="32" class="field-input text-xs py-2 flex-1" placeholder="New profile name (e.g. Business)">
+                    <button type="button" onclick="createLocalProfile()" class="btn-ghost text-xs px-3 py-2 shrink-0 font-bold" style="border-color: var(--accent); color: var(--accent);">+ Add</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- 4-Digit PIN Settings Modal -->
     <div id="pinModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
         <div class="glass-card w-full max-w-sm max-h-[90vh] overflow-y-auto custom-scroll p-6 space-y-4">
@@ -1935,7 +2008,7 @@ select.field-input {
                 MK
             </div>
             <div>
-                <h2 class="text-base font-extrabold">Kwacha Cuban Locked</h2>
+                <h2 id="pinOverlayTitle" class="text-base font-extrabold">Kwacha Cuban Locked</h2>
                 <p id="pinOverlayHint" class="text-xs mt-1" style="color: var(--text-dim);">Enter your 4-digit PIN to continue</p>
             </div>
             <div id="pinDots" class="flex items-center justify-center gap-3 py-1">
@@ -2177,6 +2250,7 @@ select.field-input {
                     closeTransferModal();
                     closeCapsModal();
                     closePinModal();
+                    closeProfileModal();
                     closeInstallHelpModal();
                     closeAboutModal();
                 }
@@ -2193,8 +2267,10 @@ select.field-input {
             window.addEventListener('resize', handleViewportOrientationChange);
 
 
+            ensureProfileRegistry();
             applyTheme();
             syncPrivacyIcon();
+            updateProfileUI();
             syncOnlineStatus();
             if (hasPinConfigured()) {
                 showPinLockOverlay();
@@ -2260,7 +2336,7 @@ select.field-input {
             [
                 'budgetModal', 'settingsModal', 'aboutModal', 'installHelpModal',
                 'wipeModal', 'editTxModal', 'walletsModal', 'billModal',
-                'topUpModal', 'transferModal', 'capsModal', 'pinModal'
+                'topUpModal', 'transferModal', 'capsModal', 'pinModal', 'profileModal'
             ].forEach((id) => {
                 const modalEl = document.getElementById(id);
                 if (!modalEl) return;
@@ -2451,6 +2527,11 @@ select.field-input {
 
         // 4-Digit PIN Lock
         function showPinLockOverlay() {
+            const prof = getActiveProfile();
+            const titleEl = document.getElementById('pinOverlayTitle');
+            if (titleEl) {
+                titleEl.innerText = prof && prof.name ? `${prof.name} · Locked` : 'Kwacha Cuban Locked';
+            }
             pinEntryBuffer = '';
             renderPinDots();
             document.getElementById('pinOverlayHint').innerText = 'Enter your 4-digit PIN to continue';
@@ -4355,7 +4436,8 @@ select.field-input {
             document.documentElement.setAttribute('data-theme', theme);
             document.documentElement.setAttribute('data-surface', surfaceTone);
             document.documentElement.setAttribute('data-oled', theme === 'dark' && oledMode ? '1' : '0');
-            document.getElementById('themeBtn').innerText = theme === 'light' ? '🌙' : '☀️';
+            const themeBtnEl = document.getElementById('themeBtn');
+            if (themeBtnEl) themeBtnEl.innerText = theme === 'light' ? '🌙 Dark' : '☀️ Light';
             document.querySelectorAll('[data-surface-btn]').forEach(btn => {
                 const isActive = btn.getAttribute('data-surface-btn') === surfaceTone;
                 btn.style.background = isActive ? 'var(--accent-soft)' : 'transparent';
@@ -4459,7 +4541,9 @@ select.field-input {
             if (!el) return;
             const isDesktop = window.innerWidth >= 1024;
             if (!isDesktop || activeDesktopPage === 'home') {
-                el.textContent = getTimeGreeting();
+                const prof = typeof getActiveProfile === 'function' ? getActiveProfile() : null;
+                const firstName = prof && prof.name ? prof.name.trim().split(/\s+/)[0] : '';
+                el.textContent = firstName ? `${getTimeGreeting()}, ${firstName}` : getTimeGreeting();
                 if (subEl) subEl.textContent = 'Your money, clearly.';
                 return;
             }
@@ -4637,6 +4721,358 @@ select.field-input {
             } else {
                 updateMobileDOM();
             }
+        }
+
+        // Local Profile & Multi-Profile Switcher
+        const PROFILE_REGISTRY_KEY = 'kc_profiles_registry_v1';
+        const PROFILE_SNAPSHOT_KEYS = [
+            ...BACKUP_STORAGE_KEYS,
+            'commander_v4_pin',
+            'commander_v5_pin_hash',
+            'commander_v5_pin_lockout'
+        ];
+
+        function getProfileInitials(name) {
+            const clean = String(name || '').trim();
+            if (!clean) return 'KC';
+            const parts = clean.split(/\s+/).filter(Boolean);
+            if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+            return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+        }
+
+        function loadProfileRegistry() {
+            try {
+                const raw = JSON.parse(safeGet(PROFILE_REGISTRY_KEY, 'null'));
+                if (raw && Array.isArray(raw.profiles) && raw.profiles.length > 0) {
+                    return raw;
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        function saveProfileRegistry(reg) {
+            safeSet(PROFILE_REGISTRY_KEY, JSON.stringify(reg));
+        }
+
+        function ensureProfileRegistry() {
+            let reg = loadProfileRegistry();
+            if (!reg) {
+                reg = {
+                    activeId: 'default',
+                    profiles: [{
+                        id: 'default',
+                        name: '',
+                        handle: '',
+                        phone: '',
+                        createdAt: Date.now()
+                    }]
+                };
+                saveProfileRegistry(reg);
+            }
+            if (!reg.profiles.some(p => p.id === reg.activeId)) {
+                reg.activeId = reg.profiles[0].id;
+                saveProfileRegistry(reg);
+            }
+            return reg;
+        }
+
+        function getActiveProfile() {
+            const reg = ensureProfileRegistry();
+            return reg.profiles.find(p => p.id === reg.activeId) || reg.profiles[0];
+        }
+
+        function snapshotCurrentProfileData(profileId) {
+            const data = {};
+            PROFILE_SNAPSHOT_KEYS.forEach((k) => {
+                try {
+                    const v = localStorage.getItem(k);
+                    if (v !== null) data[k] = v;
+                } catch (e) {}
+            });
+            safeSet(`kc_profile_data_${profileId}`, JSON.stringify(data));
+        }
+
+        function restoreProfileSnapshot(profileId) {
+            let data = {};
+            try {
+                const raw = safeGet(`kc_profile_data_${profileId}`, 'null');
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed === 'object') data = parsed;
+            } catch (e) {}
+            PROFILE_SNAPSHOT_KEYS.forEach((k) => {
+                try {
+                    if (Object.prototype.hasOwnProperty.call(data, k) && data[k] !== null && data[k] !== undefined) {
+                        localStorage.setItem(k, String(data[k]));
+                    } else {
+                        localStorage.removeItem(k);
+                    }
+                } catch (e) {}
+            });
+        }
+
+        function hydrateStateFromStorage() {
+            quickStartDismissed = safeGet('commander_v4_qs_dismissed', '0') === '1';
+            theme = safeGet('commander_theme', 'light');
+            surfaceTone = safeGet('commander_v4_surface', safeGet('commander_v4_light_surface', 'cool'));
+            if (surfaceTone !== 'cool' && surfaceTone !== 'warm') surfaceTone = 'cool';
+            oledMode = safeGet('commander_v4_oled', '0') === '1';
+            accentKey = safeGet('commander_v4_accent', 'cyan');
+            privacyMode = safeGet('commander_v4_privacy', '0') === '1';
+            legacyAppPin = safeGet('commander_v4_pin', '');
+            appPinHash = null;
+            try {
+                const parsedHash = JSON.parse(safeGet('commander_v5_pin_hash', 'null'));
+                if (parsedHash && parsedHash.salt && parsedHash.hash) appPinHash = parsedHash;
+            } catch (e) { appPinHash = null; }
+            pinEntryBuffer = '';
+            pinFailedAttempts = 0;
+            pinLockoutUntil = 0;
+            try {
+                const lockoutState = JSON.parse(safeGet('commander_v5_pin_lockout', 'null'));
+                if (lockoutState && typeof lockoutState === 'object') {
+                    pinFailedAttempts = Number(lockoutState.attempts) || 0;
+                    pinLockoutUntil = Number(lockoutState.until) || 0;
+                }
+            } catch (e) {}
+            budgetMode = safeGet('commander_v4_mode', 'month');
+            periodAnchorTs = parseInt(safeGet('commander_v4_anchor', '0'), 10) || 0;
+
+            try { entries = JSON.parse(safeGet('commander_v4_ledger', '[]')); } catch (e) { entries = []; }
+            if (!Array.isArray(entries)) entries = [];
+            try { archives = JSON.parse(safeGet('commander_v4_archives', '{}')); } catch (e) { archives = {}; }
+            try {
+                const savedRates = JSON.parse(safeGet('commander_v4_rates', 'null'));
+                exchangeRates = (savedRates && typeof savedRates === 'object') ? { ...DEFAULT_RATES, ...savedRates } : { ...DEFAULT_RATES };
+            } catch (e) { exchangeRates = { ...DEFAULT_RATES }; }
+            try {
+                const savedWallets = JSON.parse(safeGet('commander_v4_wallets', 'null'));
+                walletBalances = (savedWallets && typeof savedWallets === 'object') ? { Cash: 0, Bank: 0, 'Mobile Money': 0, ...savedWallets } : { Cash: 0, Bank: 0, 'Mobile Money': 0 };
+            } catch (e) { walletBalances = { Cash: 0, Bank: 0, 'Mobile Money': 0 }; }
+            try {
+                const savedPresets = JSON.parse(safeGet('commander_v4_presets', 'null'));
+                quickPresets = Array.isArray(savedPresets) ? savedPresets : [...DEFAULT_PRESETS];
+            } catch (e) { quickPresets = [...DEFAULT_PRESETS]; }
+            try {
+                const savedBills = JSON.parse(safeGet('commander_v4_bills', 'null'));
+                recurringBills = Array.isArray(savedBills) ? savedBills : [];
+            } catch (e) { recurringBills = []; }
+            try {
+                const savedIncome = JSON.parse(safeGet('commander_v4_income', 'null'));
+                incomeEntries = Array.isArray(savedIncome) ? savedIncome : [];
+            } catch (e) { incomeEntries = []; }
+            try {
+                const savedTransfers = JSON.parse(safeGet('commander_v4_transfers', 'null'));
+                transferEntries = Array.isArray(savedTransfers) ? savedTransfers : [];
+            } catch (e) { transferEntries = []; }
+            try {
+                const savedCaps = JSON.parse(safeGet('commander_v4_caps', 'null'));
+                categoryCaps = (savedCaps && typeof savedCaps === 'object') ? savedCaps : {};
+            } catch (e) { categoryCaps = {}; }
+
+            const goalEl = document.getElementById('monthlyGoal');
+            if (goalEl) goalEl.value = safeGet('commander_v4_goal', '200000');
+            const targetEl = document.getElementById('targetDate');
+            if (targetEl) targetEl.value = safeGet('commander_v4_target_date', '') || getEndOfMonthISO();
+
+            applyTheme();
+            syncPrivacyIcon();
+            syncModeButtons();
+            renderLedgerTypePills();
+            renderDateFilterPills();
+            renderFilterPills();
+            renderQuickPresets();
+            updateRateHint();
+            updateUI();
+            updateProfileUI();
+        }
+
+        function updateProfileUI() {
+            const prof = getActiveProfile();
+            const initials = getProfileInitials(prof.name);
+            const firstName = prof.name ? prof.name.trim().split(/\s+/)[0] : '';
+
+            const hBadge = document.getElementById('headerProfileBadge');
+            const hName = document.getElementById('headerProfileName');
+            if (hBadge) hBadge.textContent = initials;
+            if (hName) hName.textContent = firstName || 'Profile';
+
+            const sBadge = document.getElementById('sidebarProfileBadge');
+            const sName = document.getElementById('sidebarProfileName');
+            const sSub = document.getElementById('sidebarProfileSub');
+            if (sBadge) sBadge.textContent = initials;
+            if (sName) sName.textContent = prof.name || 'Local Profile';
+            if (sSub) sSub.textContent = prof.handle || prof.phone || 'Tap to personalize';
+
+            updateDynamicGreeting();
+        }
+
+        function renderProfileModalList() {
+            const reg = ensureProfileRegistry();
+            const listEl = document.getElementById('profileList');
+            if (!listEl) return;
+            listEl.innerHTML = '';
+            reg.profiles.forEach((p) => {
+                const isActive = p.id === reg.activeId;
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between gap-2.5 p-2.5 rounded-xl border';
+                row.style.borderColor = isActive ? 'var(--accent)' : 'var(--border)';
+                row.style.background = isActive ? 'var(--accent-soft)' : 'var(--card-subtle)';
+
+                const left = document.createElement('div');
+                left.className = 'flex items-center gap-2.5 min-w-0';
+
+                const badge = document.createElement('span');
+                badge.className = 'w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-extrabold shrink-0';
+                badge.style.background = 'var(--card)';
+                badge.style.color = isActive ? 'var(--accent)' : 'var(--text-main)';
+                badge.textContent = getProfileInitials(p.name);
+
+                const info = document.createElement('div');
+                info.className = 'min-w-0';
+                const title = document.createElement('div');
+                title.className = 'text-xs font-bold truncate';
+                title.style.color = 'var(--text-main)';
+                title.textContent = p.name || (p.id === 'default' ? 'Default Profile' : 'Unnamed Profile');
+                const sub = document.createElement('div');
+                sub.className = 'text-[10px] truncate';
+                sub.style.color = 'var(--text-dim)';
+                sub.textContent = p.handle || p.phone || (isActive ? 'Currently active' : 'Local profile');
+                info.appendChild(title);
+                info.appendChild(sub);
+
+                left.appendChild(badge);
+                left.appendChild(info);
+                row.appendChild(left);
+
+                const actions = document.createElement('div');
+                actions.className = 'flex items-center gap-1.5 shrink-0';
+                if (isActive) {
+                    const pill = document.createElement('span');
+                    pill.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full';
+                    pill.style.background = 'var(--card)';
+                    pill.style.color = 'var(--accent)';
+                    pill.textContent = 'Active';
+                    actions.appendChild(pill);
+                } else {
+                    const swBtn = document.createElement('button');
+                    swBtn.type = 'button';
+                    swBtn.className = 'btn-ghost text-[11px] px-2.5 py-1';
+                    swBtn.textContent = 'Switch';
+                    swBtn.onclick = () => switchLocalProfile(p.id);
+                    actions.appendChild(swBtn);
+
+                    if (reg.profiles.length > 1) {
+                        const delBtn = document.createElement('button');
+                        delBtn.type = 'button';
+                        delBtn.className = 'text-[11px] font-bold px-2 py-1 rounded-lg';
+                        delBtn.style.color = 'var(--danger)';
+                        delBtn.textContent = 'Delete';
+                        delBtn.onclick = () => deleteLocalProfile(p.id);
+                        actions.appendChild(delBtn);
+                    }
+                }
+                row.appendChild(actions);
+                listEl.appendChild(row);
+            });
+        }
+
+        function openProfileModal() {
+            const prof = getActiveProfile();
+            document.getElementById('profileNameInput').value = prof.name || '';
+            document.getElementById('profileHandleInput').value = prof.handle || '';
+            document.getElementById('profilePhoneInput').value = prof.phone || '';
+            document.getElementById('profileModalAvatar').textContent = getProfileInitials(prof.name);
+            document.getElementById('profileModalHeading').textContent = prof.name || 'Local Profile';
+            document.getElementById('profileModalSub').textContent = prof.handle || prof.phone || 'Stored only on this device';
+            const pinStatus = document.getElementById('profilePinStatus');
+            if (pinStatus) {
+                pinStatus.textContent = hasPinConfigured() ? 'Active · Required on launch & switch' : 'Off · Tap to protect this profile';
+            }
+            const newInput = document.getElementById('newProfileNameInput');
+            if (newInput) newInput.value = '';
+            renderProfileModalList();
+            document.getElementById('profileModal').classList.remove('hidden');
+        }
+
+        function closeProfileModal() {
+            const modal = document.getElementById('profileModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function saveActiveProfile() {
+            const reg = ensureProfileRegistry();
+            const prof = reg.profiles.find(p => p.id === reg.activeId);
+            if (!prof) return;
+            prof.name = document.getElementById('profileNameInput').value.trim();
+            prof.handle = document.getElementById('profileHandleInput').value.trim();
+            prof.phone = document.getElementById('profilePhoneInput').value.trim();
+            saveProfileRegistry(reg);
+            snapshotCurrentProfileData(prof.id);
+            updateProfileUI();
+            closeProfileModal();
+            showToast(prof.name ? `Profile saved for ${prof.name}` : 'Profile updated');
+        }
+
+        function switchLocalProfile(targetId) {
+            const reg = ensureProfileRegistry();
+            if (targetId === reg.activeId) return;
+            const target = reg.profiles.find(p => p.id === targetId);
+            if (!target) return;
+
+            snapshotCurrentProfileData(reg.activeId);
+            restoreProfileSnapshot(target.id);
+            reg.activeId = target.id;
+            saveProfileRegistry(reg);
+
+            closeProfileModal();
+            runViewTransition(() => {
+                hydrateStateFromStorage();
+            });
+            if (hasPinConfigured()) {
+                showPinLockOverlay();
+                migrateLegacyPinIfNeeded();
+            }
+            showToast(`Switched to ${target.name || 'Profile'}`);
+        }
+
+        function createLocalProfile() {
+            const input = document.getElementById('newProfileNameInput');
+            const name = input ? input.value.trim() : '';
+            if (!name) {
+                showToast('Enter a profile name first');
+                if (input) input.focus();
+                return;
+            }
+            const reg = ensureProfileRegistry();
+            const id = 'p_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+            snapshotCurrentProfileData(reg.activeId);
+            reg.profiles.push({
+                id,
+                name,
+                handle: '',
+                phone: '',
+                createdAt: Date.now()
+            });
+            reg.activeId = id;
+            saveProfileRegistry(reg);
+            restoreProfileSnapshot(id);
+
+            closeProfileModal();
+            runViewTransition(() => {
+                hydrateStateFromStorage();
+            });
+            showToast(`Created & switched to ${name}`);
+        }
+
+        function deleteLocalProfile(targetId) {
+            const reg = ensureProfileRegistry();
+            if (reg.profiles.length <= 1 || targetId === reg.activeId) return;
+            const target = reg.profiles.find(p => p.id === targetId);
+            reg.profiles = reg.profiles.filter(p => p.id !== targetId);
+            saveProfileRegistry(reg);
+            try { localStorage.removeItem(`kc_profile_data_${targetId}`); } catch (e) {}
+            renderProfileModalList();
+            showToast(`Removed ${target && target.name ? target.name : 'profile'}`);
         }
     </script>
 </body>
