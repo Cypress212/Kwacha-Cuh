@@ -1389,6 +1389,7 @@
             'commander_v4_oled',
             'commander_v4_accent',
             'commander_v4_mobile_tab',
+            'commander_v4_qs_dismissed',
             'commander_last_month'
         ];
 
@@ -1404,7 +1405,7 @@
         };
 
         let entries = [];
-        let quickStartDismissed = false;
+        let quickStartDismissed = safeGet('commander_v4_qs_dismissed', '0') === '1';
         let capsExpanded = false;
         let archives = {};
         let exchangeRates = { ...DEFAULT_RATES };
@@ -2933,6 +2934,7 @@
             budgetMode = safeGet('commander_v4_mode', 'month');
             periodAnchorTs = parseInt(safeGet('commander_v4_anchor', '0'), 10) || 0;
             activeMobileTab = safeGet('commander_v4_mobile_tab', 'home');
+            quickStartDismissed = safeGet('commander_v4_qs_dismissed', '0') === '1';
 
             const goalInput = document.getElementById('monthlyGoal');
             if (goalInput) goalInput.value = safeGet('commander_v4_goal', '200000');
@@ -3596,6 +3598,7 @@
 
         function dismissQuickStart() {
             quickStartDismissed = true;
+            safeSet('commander_v4_qs_dismissed', '1');
             const qs = document.getElementById('quickStartBanner');
             if (qs) qs.classList.add('hidden');
         }
